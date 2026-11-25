@@ -1,0 +1,47 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gymtype-newsletter",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-25",
+
+  // Outbound email. Restrict the binding to your newsletter sender.
+  "send_email": [
+    {
+      "name": "EMAIL",
+      "allowed_sender_addresses": ["news@gymtype.dev"]
+    }
+  ],
+
+  // Subscriber storage. Replace database_id with the value from `wrangler d1 create`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gymtype-newsletter",
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID"
+    }
+  ],
+
+  // One message per subscriber. The consumer controls send concurrency.
+  "queues": {
+    "producers": [
+      {
+        "binding": "SEND_QUEUE",
+        "queue": "gymtype-newsletter-send"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "gymtype-newsletter-send",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5,
+        "max_retries": 5,
+        "max_concurrency": 2
+      }
+    ]
+  },
+
+  "vars": {
+    "SENDER_ADDRESS": "news@gymtype.dev",
+    "SITE_URL": "https://gymtype.dev"
+  }
+}

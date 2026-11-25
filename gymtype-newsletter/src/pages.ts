@@ -1,0 +1,74 @@
+const shell = (body: string) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GymType newsletter</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         max-width: 34rem; margin: 12vh auto; padding: 0 1.25rem; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: .25rem; }
+  p.sub { color: #666; margin-top: 0; }
+  form { display: flex; gap: .5rem; margin-top: 1.5rem; }
+  input[type=email] { flex: 1; padding: .7rem .85rem; font-size: 1rem;
+         border: 1px solid #bbb; border-radius: 8px; background: transparent; color: inherit; }
+  button { padding: .7rem 1.1rem; font-size: 1rem; border: 0; border-radius: 8px;
+         background: #f6821f; color: #fff; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .6; cursor: default; }
+  #msg { margin-top: 1rem; font-size: .95rem; min-height: 1.4em; }
+  .ok { color: #1a7f37; } .err { color: #b42318; }
+</style>
+</head>
+<body>${body}</body>
+</html>`;
+
+export function signupPage(): Response {
+	const html = shell(`
+  <h1>GymType</h1>
+  <p class="sub">Training tips and product updates. No spam, unsubscribe anytime.</p>
+  <form id="f">
+    <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+    <button id="b" type="submit">Subscribe</button>
+  </form>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <script>
+    const f = document.getElementById('f');
+    const msg = document.getElementById('msg');
+    const btn = document.getElementById('b');
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      msg.className = '';
+      msg.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/subscribe', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email: document.getElementById('email').value }),
+        });
+        const data = await res.json();
+        msg.className = res.ok ? 'ok' : 'err';
+        msg.textContent = data.message || data.error || 'Something went wrong.';
+        if (res.ok) f.reset();
+      } catch {
+        msg.className = 'err';
+        msg.textContent = 'Network error. Try again.';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  </script>`);
+
+	return new Response(html, {
+		headers: { "content-type": "text/html; charset=utf-8" },
+	});
+}
+
+export function messagePage(title: string, body: string, status = 200): Response {
+	const html = shell(`<h1>${title}</h1><p class="sub">${body}</p>`);
+	return new Response(html, {
+		status,
+		headers: { "content-type": "text/html; charset=utf-8" },
+	});
+}
