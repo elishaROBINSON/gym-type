@@ -13,6 +13,11 @@
 <div class="editor-panel"><div id="editorShell"><div id="numbers" aria-hidden="true"></div><div class="code-area" id="codeArea"><pre id="code" aria-hidden="true"></pre><textarea id="input" aria-label="Type the Python solution" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><div class="editor-status"><span id="feedback" role="status">Start typing</span><span id="percent">0%</span></div><div class="completion-track"><span id="fill"></span></div></div>
 <div class="flow-controls"><label><input type="checkbox" id="autoIndent" checked> auto indent</label><input type="checkbox" id="autoNext" checked hidden><div class="problem-actions" role="group" aria-label="Problem actions"><button id="restartProblem" title="Restart this solution">restart problem</button><button id="next">skip problem</button></div></div>
 <div class="shortcuts"><span><kbd>enter</kbd> new line <span>·</span> <kbd>tab</kbd> 4 spaces <span>·</span> <kbd>esc</kbd> restart</span><span id="position"></span></div>
+<aside id="newsletterPrompt" class="newsletter-prompt" aria-labelledby="newsletterTitle" hidden>
+<div><h2 id="newsletterTitle">Keep practising with GymType</h2><p>Get training tips and product updates by email.</p></div>
+<a href="https://news.gymtype.dev/">Sign up for the newsletter</a>
+<button type="button" id="dismissNewsletter">Not now</button>
+</aside>
 <details id="explanation" class="reference"><summary>Solution approach</summary><div class="reference-body"><p id="explain"></p><div class="costs"><div><span>TIME</span><code id="time"></code></div><div><span>SPACE</span><code id="space"></code></div></div><span id="tested"></span><p class="practice-note">Type the reference solution. Code is not executed here.</p></div></details>
 </section>
 <section id="libraryView" role="tabpanel" aria-labelledby="libraryTab" hidden><p class="eyebrow">A SMALL, DELIBERATE COLLECTION</p><h1>Your interview toolkit.</h1><p class="subtitle"><span id="libraryDescription"></span> Tested Python solutions across core interview patterns.</p><div class="library-filters" role="search" aria-label="Filter problem library">
@@ -22,8 +27,13 @@
 </div><p id="libraryResults" role="status" class="subtitle"></p><div id="library"></div></section>
 <section id="progressView" role="tabpanel" aria-labelledby="progressTab" hidden><p class="eyebrow">REPETITION ADDS UP</p><h1>Your patterns are taking shape.</h1><div id="progressStats"></div><h2>Practice by pattern</h2><p class="subtitle">A clean completion means no mistyped characters in that attempt.</p><div id="progressTopics"></div><h2>Recent completions</h2><div id="history"></div></section>
 <div id="error" hidden role="alert">The problem library couldn’t load. <button onclick="location.reload()">Try again</button></div>
-</main><footer><span>pythonloop <span class="dim">/ practice makes familiar</span> · <a class="art-credit" href="credits.html">artwork credits</a></span><span>Python 3 · <span id="footerCount"></span> · progress saved on this device</span><span><a href="https://news.gymtype.dev/">Newsletter</a> · <a href="/privacy.html">Privacy &amp; storage</a> · <button type="button" id="privacySettings">Privacy notice</button></span></footer><script src="ui.js"></script><script src="pace.js"></script><script src="field-character.js"></script><script src="landscape.js"></script><script src="engine.js"></script><script src="app.js"></script><aside id="privacyNotice" class="privacy-notice" aria-label="Privacy notice" hidden>
-<p>GymType saves your practice progress, theme, and motion preference in this browser. Advertising is currently off.</p>
+</main><footer><span>pythonloop <span class="dim">/ practice makes familiar</span> · <a class="art-credit" href="credits.html">artwork credits</a></span><span>Python 3 · <span id="footerCount"></span> · progress saved on this device</span><span><a href="https://news.gymtype.dev/">Newsletter</a> · <a href="/privacy.html">Privacy &amp; storage</a> · <button type="button" id="privacySettings">Privacy notice</button></span>
+<span role="group" aria-label="Share GymType">Share
+<a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgymtype.dev%2F&amp;text=Practise%20Python%20with%20GymType" target="_blank" rel="noopener noreferrer">X</a> ·
+<a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgymtype.dev%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
+<a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgymtype.dev%2F&amp;title=Practise%20Python%20with%20GymType" target="_blank" rel="noopener noreferrer">Reddit</a>
+</span></footer><script src="ui.js"></script><script src="pace.js"></script><script src="field-character.js"></script><script src="landscape.js"></script><script src="engine.js"></script><script src="newsletter.js"></script><script src="app.js"></script><aside id="privacyNotice" class="privacy-notice" aria-label="Privacy notice" hidden>
+<p>GymType saves your practice progress, theme, motion preference, and newsletter prompt timing in this browser. Advertising is currently off.</p>
 <a href="/privacy.html">Privacy &amp; storage</a>
 <button type="button" id="dismissPrivacy">Got it</button>
 </aside>

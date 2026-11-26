@@ -15,3 +15,9 @@ body{isolation:isolate}.ambient{position:fixed;inset:0;z-index:-1;overflow:hidde
 .privacy-notice p{margin:0 0 .75rem}
 .privacy-notice button,#privacySettings{font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
 .privacy-notice button{margin-inline-start:1rem}
+
+.newsletter-prompt{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1rem;margin:1rem 0;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--text)}
+.newsletter-prompt[hidden]{display:none}
+.newsletter-prompt>div{flex:1 1 15rem}
+.newsletter-prompt h2,.newsletter-prompt p{margin:0;font-size:.94rem}
+.newsletter-prompt a,.newsletter-prompt button{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline}

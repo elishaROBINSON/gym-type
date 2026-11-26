@@ -98,6 +98,7 @@ function complete(){
   const item=progress.items[current.id] ||= {completions:0,clean:0,errors:0};item.completions++;item.errors+=mistakes;if(!mistakes)item.clean++;
   progress.history.unshift({id:current.id,title:current.title,clean:!mistakes,date:new Date().toISOString()});progress.history=progress.history.slice(0,30);persist();
   updateStats();$('next').textContent='next problem';
+  window.dispatchEvent(new CustomEvent('gymtype:drill-completed',{detail:{sessionCompletions:session.solved}}));
   setFeedback(mistakes?'✓ Solution complete — well corrected':'✓ Solution complete — clean typing','good');
   if($('autoNext').checked){const completedTitle=current.title;next();setFeedback('✓ '+completedTitle+' · keep going','good');}
 }
