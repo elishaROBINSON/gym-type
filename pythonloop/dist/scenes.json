@@ -1,0 +1,192 @@
+[
+  {
+    "id": "nature",
+    "name": "nature",
+    "title": "Simple Nature Pixel Background for Video Game",
+    "source": "https://opengameart.org/content/simple-nature-pixel-background-for-video-game",
+    "folder": "craftpix-nature",
+    "layers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "speeds": [
+      0,
+      0.7,
+      2.8,
+      6
+    ],
+    "sky": "#65b8d3",
+    "character": "train",
+    "characterAnchor": {
+      "layer": 3,
+      "x": 484,
+      "y": 244
+    },
+    "theme": "light"
+  },
+  {
+    "id": "city",
+    "name": "city skyline",
+    "title": "City Parallax Background with Buildings Pixel Art",
+    "source": "https://opengameart.org/content/city-parallax-background-with-buildings-pixel-art",
+    "folder": "craftpix-city",
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "speeds": [
+      0,
+      0.5,
+      1.4,
+      2.6,
+      4.2,
+      6
+    ],
+    "sky": "#db9bb2",
+    "theme": "dark"
+  },
+  {
+    "id": "trees",
+    "name": "woodland",
+    "title": "Simple Pixel Game Background with Trees",
+    "source": "https://opengameart.org/content/simple-pixel-game-background-with-trees",
+    "folder": "craftpix-trees",
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "speeds": [
+      0,
+      0.6,
+      1.8,
+      3.4,
+      6
+    ],
+    "sky": "#7eae96",
+    "theme": "light"
+  },
+  {
+    "id": "ocean",
+    "name": "ocean & sky",
+    "title": "Pixel Ocean and Sky Background",
+    "source": "https://opengameart.org/content/pixel-ocean-and-sky-background",
+    "folder": "craftpix-ocean",
+    "layers": [
+      1,
+      2,
+      3
+    ],
+    "speeds": [
+      1.5,
+      0.5,
+      1
+    ],
+    "sky": "#5c90bc",
+    "theme": "light"
+  },
+  {
+    "id": "natural",
+    "name": "natural landscape",
+    "title": "Simple Natural landscape Pixel Art Background",
+    "source": "https://opengameart.org/content/simple-natural-landscape-pixel-art-background",
+    "folder": "craftpix-natural",
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "speeds": [
+      0,
+      0.7,
+      2.8,
+      6,
+      1.2
+    ],
+    "sky": "#08698f",
+    "character": "rest",
+    "characterAnchor": {
+      "layer": 3,
+      "x": 484,
+      "y": 253
+    },
+    "theme": "light"
+  },
+  {
+    "id": "moon",
+    "name": "moonlit sea",
+    "title": "Moon and Sea Pixel Art Background",
+    "source": "https://opengameart.org/content/moon-and-sea-pixel-art-background",
+    "folder": "craftpix-moon",
+    "layers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "speeds": [
+      0,
+      0.4,
+      1,
+      2
+    ],
+    "sky": "#213358",
+    "theme": "dark"
+  },
+  {
+    "id": "dusk",
+    "name": "mountains at dusk",
+    "title": "Mountain at Dusk Background",
+    "source": "https://opengameart.org/content/mountain-at-dusk-background",
+    "folder": "ansimuz-dusk",
+    "layers": [
+      "parallax-mountain-bg",
+      "parallax-mountain-montain-far",
+      "parallax-mountain-mountains",
+      "parallax-mountain-trees",
+      "parallax-mountain-foreground-trees"
+    ],
+    "speeds": [
+      0,
+      0.8,
+      2,
+      4,
+      6
+    ],
+    "sky": "#382f5e",
+    "theme": "dark"
+  },
+  {
+    "id": "bluecity",
+    "name": "blue city",
+    "title": "Simple Seamless City Pixel Art Background",
+    "source": "https://opengameart.org/content/simple-seamless-city-pixel-art-background",
+    "folder": "craftpix-bluecity",
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "speeds": [
+      0,
+      0.7,
+      2,
+      4,
+      7
+    ],
+    "sky": "#476b8c",
+    "theme": "dark"
+  }
+]

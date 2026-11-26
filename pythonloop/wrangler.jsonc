@@ -1,0 +1,13 @@
+{
+  "name": "gymtype-practice",
+  "compatibility_date": "2026-11-26",
+  "assets": {
+    "directory": "./dist"
+  },
+  "routes": [
+    {
+      "pattern": "gymtype.dev",
+      "custom_domain": true
+    }
+  ]
+}

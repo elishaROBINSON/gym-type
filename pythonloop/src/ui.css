@@ -1,0 +1,110 @@
+@tailwind components;
+@tailwind utilities;
+
+:root{--ui-surface:#181b2ce6;--ui-popover:#1b1e30;--ui-hover:#34334c;--ui-primary-foreground:#171326}
+body.light{--ui-surface:#f6f7ffeb;--ui-popover:#f7f8ff;--ui-hover:#e3dff5;--ui-primary-foreground:#fff}
+/* Adapt the shadcn components to PythonLoop's violet landscape palette. */
+header{gap:22px;flex-wrap:wrap;padding:24px 32px;max-width:1320px}
+header nav{display:inline-flex;gap:3px;padding:4px;border:1px solid var(--line);border-radius:9px;background:var(--ui-surface)}
+.ui-button-host{display:contents}
+button.ui-button{font-size:14px;line-height:20px;letter-spacing:0;cursor:pointer;min-height:36px;color:var(--text);border-radius:6px}
+button.ui-button:hover{color:var(--text)}
+header nav button.ui-button{padding:7px 12px;color:var(--muted);box-shadow:none}
+header nav button.selected{background:var(--surface);color:var(--text);box-shadow:0 1px 3px #0003}
+#landscapeScene.ui-button{margin-left:auto;padding:7px 12px;font:13px/20px ui-monospace,monospace;color:var(--gold)}
+#motion.ui-button{margin-left:0;font-size:13px;padding:7px 10px}#theme.ui-button{margin-left:0;font-size:22px;padding:6px;width:36px}
+.toolbar{background:var(--ui-surface);border:1px solid var(--line);border-radius:10px;padding:14px;gap:18px;width:100%;justify-content:flex-start;box-shadow:0 2px 6px #0001}
+.toolbar label{display:flex;gap:8px;align-items:center;font-size:14px}
+.ui-select-host{display:inline-flex;min-width:130px}
+.toolbar button.ui-select-trigger{font:14px/20px Inter,ui-sans-serif,system-ui,sans-serif;min-width:135px;margin-left:0;gap:14px;color:var(--text);border:1px solid var(--line);background:var(--ui-surface);padding:8px 12px;border-radius:6px}
+.toolbar button.ui-select-trigger:focus{outline:2px solid var(--accent);outline-offset:2px}
+.ui-select-trigger svg{flex-shrink:0;width:16px;height:16px}
+.ui-select-content{border:1px solid var(--line);font:14px/20px Inter,ui-sans-serif,system-ui,sans-serif;background:var(--ui-popover);color:var(--text);box-shadow:0 10px 35px #0005;border-radius:7px;animation:select-enter .12s ease-out}
+.ui-select-content [role=option]{padding:9px 32px 9px 10px;min-height:36px;cursor:default}
+.ui-select-content [role=option][data-highlighted]{background:var(--ui-hover);outline:none}
+.ui-select-content svg{width:16px;height:16px}
+.toolbar #resetSession{margin-left:auto;padding:8px 12px;color:var(--muted)}
+.problem-line .badge{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:var(--ui-surface);font-weight:500;line-height:20px}
+.flow-controls{font-size:14px;gap:12px}.flow-controls label{margin-right:auto;display:flex;align-items:center;gap:8px;cursor:pointer}.flow-controls button.ui-button{padding:8px 14px;font-size:14px}.flow-controls button:last-child{margin-left:0}
+#next.ui-button{background:var(--accent);color:var(--ui-primary-foreground);font-weight:500}#next.ui-button:hover{filter:brightness(1.1)}
+input[type=checkbox]:not([hidden]){appearance:none;width:16px;height:16px;border:1px solid var(--accent);border-radius:4px;background:var(--ui-surface);display:inline-grid;place-content:center;cursor:pointer;margin:0}
+input[type=checkbox]:checked{background:var(--accent)}input[type=checkbox]:checked::before{content:'';width:8px;height:5px;border-left:2px solid var(--ui-primary-foreground);border-bottom:2px solid var(--ui-primary-foreground);transform:translateY(-1px) rotate(-45deg)}input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.reference{border:1px solid var(--line);border-radius:8px;background:var(--ui-surface);overflow:hidden}.reference summary{padding:12px 16px;font-size:14px;color:var(--text);list-style:none;display:flex;align-items:center;justify-content:space-between}.reference summary::after{content:'';width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}.reference[open] summary::after{transform:rotate(225deg)}.reference[open] summary{border-bottom:1px solid var(--line)}.reference-body{max-width:none;background:none;border-radius:0;padding:18px}
+kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:23px;background:var(--ui-surface);border-radius:4px;box-shadow:0 1px 1px #0002}
+.count{border-radius:5px;font-size:12px}.progress-totals{gap:16px;flex-wrap:wrap}.progress-totals>div{flex:1;min-width:140px;padding:20px;border:1px solid var(--line);background:var(--ui-surface);border-radius:10px}.problem-row button.ui-button{padding:7px 12px;text-align:center}.bar{height:7px}.bar>span{height:7px}
+@keyframes select-enter{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:950px){header{gap:12px}header nav{order:3;width:100%;justify-content:center}.toolbar{gap:12px;flex-wrap:wrap}.toolbar label{flex:1}.ui-select-host{flex:1}.toolbar button.ui-select-trigger{width:100%}}
+@media(max-width:600px){header{padding:20px}.toolbar label{flex-basis:100%;justify-content:space-between}.ui-select-host{max-width:75%}.toolbar #resetSession{width:100%;margin-left:0}.flow-controls{flex-wrap:wrap}.flow-controls label{width:100%;margin-bottom:4px}.flow-controls #next{margin-left:auto}.problem-line .badge{margin-left:auto}header nav button.ui-button{font-size:13px;padding:7px 10px}.logo{font-size:20px}#landscapeScene.ui-button{font-size:11px;padding:6px 8px}#motion.ui-button{font-size:12px;padding:6px 8px}}
+@media(prefers-reduced-motion:reduce){.ui-select-content{animation:none}.reference summary::after{transition:none}}
+
+button.ui-button.border{border:1px solid var(--line)}
+
+/* Quiet, transparent controls; surfaces appear only while interacting. */
+:root{--ui-surface:transparent;--ui-popover:#1b1e30e8;--ui-hover:#34334cd9}
+body.light{--ui-surface:transparent;--ui-popover:#f7f8ffe8;--ui-hover:#e3dff5d9}
+header nav,.toolbar,.reference,.problem-line .badge,kbd,.progress-totals>div,footer,body.light footer{background:transparent;border-color:transparent;box-shadow:none}
+button.ui-button,button.ui-button.border,.toolbar button.ui-select-trigger,#next.ui-button{background:transparent;border-color:transparent;box-shadow:none;color:var(--text);transition:background-color .15s,border-color .15s,color .15s}
+button.ui-button:hover,button.ui-button:focus-visible,.toolbar button.ui-select-trigger:hover,.toolbar button.ui-select-trigger[data-state=open],#next.ui-button:hover,#next.ui-button:focus-visible{background:var(--ui-hover);border-color:var(--line);color:var(--text);filter:none}
+header nav button.selected{background:var(--ui-hover);color:var(--text);box-shadow:none}
+.toolbar button.ui-select-trigger:focus-visible{background:var(--ui-hover)}
+.reference:hover,.reference:focus-within,.reference[open]{background:var(--ui-popover);border-color:var(--line)}
+.ui-select-content{backdrop-filter:blur(12px)}
+#next.ui-button{color:var(--accent)}
+header,main,footer{text-shadow:0 1px 3px #0009}
+body.light header,body.light main,body.light footer{text-shadow:0 1px 3px #fff9}
+.ui-select-content,button:hover,button:focus-visible,.reference[open]{text-shadow:none}
+#practiceView{filter:none}
+@media(prefers-reduced-motion:reduce){button.ui-button,.toolbar button.ui-select-trigger{transition:none}}
+
+/* Keep the typing viewport scrollable independently of dropdown modal surfaces. */
+#editorShell{overflow:auto;scrollbar-width:thin;scrollbar-color:var(--muted) transparent;overscroll-behavior:auto;touch-action:pan-x pan-y;min-width:0}
+#editorShell::-webkit-scrollbar{display:block;width:6px;height:6px}
+#editorShell::-webkit-scrollbar-thumb{background:var(--muted);border-radius:6px}
+#editorShell::-webkit-scrollbar-track{background:transparent}
+#input{overflow:hidden}
+
+/* A local translucent surface keeps code readable without shading the landscape. */
+.editor-panel{background:rgb(17 19 34 / 62%);border:1px solid rgb(162 170 200 / 18%);border-radius:10px;padding:16px}
+body.light .editor-panel{background:rgb(246 247 255 / 58%);border-color:rgb(96 107 145 / 18%)}
+
+body .problem-line .badge.hard{color:var(--bad)}
+
+/* Use local surfaces to separate controls and text from the moving scenery. */
+:root{--reading-surface:rgb(17 19 34 / 84%);--practice-ghost:#b5bfd7;--practice-secondary:#d4dbec}
+body.light{--reading-surface:rgb(246 247 255 / 80%);--practice-ghost:#39435f;--practice-secondary:#303a59}
+.scene-controls{display:flex;align-items:center;gap:8px;margin-inline-start:auto;padding:3px 5px;border-radius:8px;background:var(--reading-surface)}
+.scene-controls #landscapeScene{margin-left:0}
+.toolbar,header nav{background:var(--reading-surface);border-color:var(--line)}
+.problem-heading{background:var(--reading-surface);padding:16px;border-radius:10px;margin-bottom:12px}
+.problem-line{margin-bottom:6px;flex-wrap:wrap}
+.problem-line h1{font-size:clamp(1.2rem,2.7vw,1.8rem);line-height:1.2;letter-spacing:-.025em;margin:0;color:var(--text);font-weight:650}
+.problem-heading .problem-statement{margin:0}
+.problem-line .badge{border-color:currentColor}
+.flow-stats{width:fit-content;max-width:100%;flex-wrap:wrap;gap:8px 16px;padding:8px 12px;margin-bottom:12px;border-radius:8px;background:var(--reading-surface);color:var(--practice-secondary)}
+.flow-stats .endless,.editor-status{color:var(--practice-secondary)}
+.editor-panel{background:rgb(17 19 34 / 83%)}
+body.light .editor-panel{background:rgb(246 247 255 / 64%)}
+#code .ghost{color:var(--practice-ghost)}
+.flow-controls{flex-wrap:wrap}
+.problem-actions{display:flex;flex-wrap:wrap;gap:8px;margin-inline-start:auto;padding:3px 5px;border-radius:8px;background:var(--reading-surface)}
+header button:focus-visible,.toolbar button:focus-visible,.flow-controls button:focus-visible,.library-filters :is(input,select):focus-visible,.problem-row button:focus-visible{outline:2px solid var(--text);outline-offset:2px}
+#libraryView,#progressView{padding:clamp(12px,3vw,28px);border-radius:12px;background:var(--reading-surface)}
+.library-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin:20px 0 10px;text-shadow:none}
+.library-filters label{display:grid;gap:4px;font-size:14px}
+.library-filters label:first-child{flex:1;min-width:min(100%,14rem)}
+.library-filters :is(input,select){font:inherit;min-height:40px;min-width:0;width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--ui-popover);color:var(--text)}
+.library-filters select{appearance:auto}
+.problem-row{min-width:0}
+.problem-row strong{overflow-wrap:anywhere}
+@media(max-width:720px){
+  .scene-controls{flex-wrap:wrap;margin-inline-start:0}
+  header nav button.ui-button,.scene-controls button.ui-button,.toolbar button,.flow-controls button.ui-button,.library-filters :is(input,select),.problem-row button.ui-button{min-height:44px}
+  .toolbar label{min-width:0}
+  .problem-row{grid-template-columns:minmax(0,1fr) auto auto}
+}
+
+.worked-example{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.worked-example h2{margin:0 0 4px;font-size:.95rem;font-weight:650}
+.worked-example code{font-size:.85rem;color:var(--text);overflow-wrap:anywhere}
+.worked-example ol{margin:6px 0 0;padding-inline-start:1.45rem;font-size:.9rem;line-height:1.5;color:var(--text)}
+.worked-example li+li{margin-top:4px}

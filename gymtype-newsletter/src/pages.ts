@@ -10,7 +10,7 @@ const shell = (body: string) => `<!doctype html>
          max-width: 34rem; margin: 12vh auto; padding: 0 1.25rem; line-height: 1.5; }
   h1 { font-size: 1.6rem; margin-bottom: .25rem; }
   p.sub { color: #666; margin-top: 0; }
-  form { display: flex; gap: .5rem; margin-top: 1.5rem; }
+  form { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
   input[type=email] { flex: 1; padding: .7rem .85rem; font-size: 1rem;
          border: 1px solid #bbb; border-radius: 8px; background: transparent; color: inherit; }
   button { padding: .7rem 1.1rem; font-size: 1rem; border: 0; border-radius: 8px;
@@ -30,7 +30,9 @@ export function signupPage(): Response {
   <form id="f">
     <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
     <button id="b" type="submit">Subscribe</button>
+    <label style="flex-basis:100%"><input id="consent" type="checkbox" required> Email me GymType training tips and product updates. I can unsubscribe anytime.</label>
   </form>
+  <p><a href="https://gymtype.dev/privacy.html">Privacy notice</a></p>
   <div id="msg" role="status" aria-live="polite"></div>
   <script>
     const f = document.getElementById('f');
@@ -45,7 +47,7 @@ export function signupPage(): Response {
         const res = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: document.getElementById('email').value }),
+          body: JSON.stringify({ email: document.getElementById('email').value, consent: document.getElementById('consent').checked }),
         });
         const data = await res.json();
         msg.className = res.ok ? 'ok' : 'err';

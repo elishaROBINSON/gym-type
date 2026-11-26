@@ -1,0 +1,886 @@
+[
+  {
+    "id": "reverse",
+    "title": "Reverse a list",
+    "topic": "Lists",
+    "level": "Easy",
+    "prompt": "Return a new list with the elements in reverse order. Leave the input unchanged. The new list starts with the original last element. Reading it backward leaves the original list intact.",
+    "code": "def solve(nums):\n    return list(reversed(nums))",
+    "example": "[1, 2, 3] \u2192 [3, 2, 1]",
+    "explain": "reversed walks backward through the list. list collects the result without changing the input.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Take 3 from the end.",
+      "Append 2, then 1. The new list is [3, 2, 1]."
+    ]
+  },
+  {
+    "id": "maximum",
+    "title": "Find the maximum",
+    "topic": "Lists",
+    "level": "Easy",
+    "prompt": "Return the largest number without max(). Return None for an empty list. Compare each number against the largest one seen so far. Negative numbers work the same way as positive ones.",
+    "code": "def solve(nums):\n    if not nums:\n        return None\n    best = nums[0]\n    for num in nums:\n        if num > best:\n            best = num\n    return best",
+    "example": "[-4, -2, -7] \u2192 -2",
+    "explain": "Start with an actual element so all-negative lists work. Scan without copying the list.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Start with -4 as the largest.",
+      "Replace it with -2. Then compare -7 with -2 and keep -2."
+    ]
+  },
+  {
+    "id": "dedupe",
+    "title": "Remove duplicates",
+    "topic": "Lists",
+    "level": "Easy",
+    "prompt": "Return unique values in their original order. Values are integers. Keep only the first appearance of each value.",
+    "code": "def solve(nums):\n    seen = set()\n    result = []\n    for num in nums:\n        if num not in seen:\n            seen.add(num)\n            result.append(num)\n    return result",
+    "example": "[3, 1, 3, 2, 1] \u2192 [3, 1, 2]",
+    "explain": "The set tracks membership; the output list preserves encounter order.",
+    "time": "O(n) expected",
+    "space": "O(n)",
+    "testCount": 2,
+    "exampleSteps": [
+      "Keep 3 and 1, then skip the second 3.",
+      "Keep 2 and skip the second 1. The result is [3, 1, 2]."
+    ]
+  },
+  {
+    "id": "zeros",
+    "title": "Move zeroes",
+    "topic": "Lists",
+    "level": "Easy",
+    "prompt": "Move all zeroes to the end in place, preserving nonzero order. Return the same list. The order of the nonzero values must survive the move.",
+    "code": "def solve(nums):\n    write = 0\n    for read in range(len(nums)):\n        if nums[read] != 0:\n            nums[write], nums[read] = nums[read], nums[write]\n            write = write + 1\n    return nums",
+    "example": "[0, 1, 0, 3, 12] \u2192 [1, 3, 12, 0, 0]",
+    "explain": "The write pointer marks the next nonzero destination. Swapping keeps earlier nonzero elements ordered.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Read the nonzero values in order: 1, 3, 12.",
+      "Put those three values first and fill the last two slots with zeros."
+    ]
+  },
+  {
+    "id": "rotate",
+    "title": "Rotate a list",
+    "topic": "Lists",
+    "level": "Easy",
+    "prompt": "Return a new list rotated right by nonnegative steps positions. Handle an empty list. Values that move past the right edge wrap to the front.",
+    "code": "def solve(nums, steps):\n    if not nums:\n        return []\n    steps %= len(nums)\n    if steps == 0:\n        return list(nums)\n    return nums[-steps:] + nums[:-steps]",
+    "example": "([1, 2, 3, 4], 2) \u2192 [3, 4, 1, 2]",
+    "explain": "Modulo handles rotations larger than the list. Slicing joins the suffix and prefix.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Split off the last two values, [3, 4].",
+      "Put that piece before [1, 2] to get [3, 4, 1, 2]."
+    ]
+  },
+  {
+    "id": "prefix",
+    "title": "Prefix sums",
+    "topic": "Lists",
+    "level": "Easy",
+    "prompt": "Return running totals of the input list. At each position, include the current value and everything that came before it.",
+    "code": "def solve(nums):\n    result = []\n    total = 0\n    for num in nums:\n        total = total + num\n        result.append(total)\n    return result",
+    "example": "[2, -1, 4] \u2192 [2, 1, 5]",
+    "explain": "Carry a running total instead of summing every prefix again.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 2,
+    "exampleSteps": [
+      "Start with 2. Adding -1 makes the running sum 1.",
+      "Add 4 to get 5. The recorded sums are [2, 1, 5]."
+    ]
+  },
+  {
+    "id": "linear",
+    "title": "Linear search",
+    "topic": "Searching",
+    "level": "Easy",
+    "prompt": "Return the first index of target, or -1 if absent. Positions are counted from zero. If the target appears more than once, stop at its first occurrence.",
+    "code": "def solve(nums, target):\n    for index, num in enumerate(nums):\n        if num == target:\n            return index\n    return -1",
+    "example": "([4, 7, 7], 7) \u2192 1",
+    "explain": "Scan from left to right and stop at the first match.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "At position 0, 4 does not match 7.",
+      "At position 1, 7 matches. Return 1 without checking the other 7."
+    ]
+  },
+  {
+    "id": "binary",
+    "title": "Binary search",
+    "topic": "Searching",
+    "level": "Easy",
+    "prompt": "Given a sorted ascending list of distinct integers, return the target index or -1. The sorted order lets you discard half of the remaining positions after each comparison.",
+    "code": "def solve(nums, target):\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if nums[middle] == target:\n            return middle\n        if nums[middle] < target:\n            left = middle + 1\n        else:\n            right = middle - 1\n    return -1",
+    "example": "([1, 3, 5, 7], 5) \u2192 2",
+    "explain": "Each comparison eliminates half of the remaining sorted interval.",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "testCount": 4,
+    "exampleSteps": [
+      "The first middle value is 3, so 5 must lie farther right.",
+      "The next middle value is 5, at position 2."
+    ]
+  },
+  {
+    "id": "lowerbound",
+    "title": "Search insert position",
+    "topic": "Searching",
+    "level": "Easy",
+    "prompt": "Return the leftmost position where target can be inserted into a sorted list. Find the first position where the target could be inserted without putting it after an equal value.",
+    "code": "def solve(nums, target):\n    left, right = 0, len(nums)\n    while left < right:\n        middle = (left + right) // 2\n        if nums[middle] < target:\n            left = middle + 1\n        else:\n            right = middle\n    return left",
+    "example": "([1, 3, 3, 5], 3) \u2192 1",
+    "explain": "Use a half-open interval. Values before left are smaller than target.",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Values before the first 3 are strictly less than 3.",
+      "The first 3 sits at position 1, so that is the insertion point."
+    ]
+  },
+  {
+    "id": "firstlast",
+    "title": "First and last occurrence",
+    "topic": "Searching",
+    "level": "Medium",
+    "prompt": "Return the first and last indices of target in a sorted list, or [-1, -1]. Return both ends of the run of matching values. Positions start at zero.",
+    "code": "def solve(nums, target):\n    def bound(value):\n        left, right = 0, len(nums)\n        while left < right:\n            middle = (left + right) // 2\n            if nums[middle] < value:\n                left = middle + 1\n            else:\n                right = middle\n        return left\n    first = bound(target)\n    if first == len(nums) or nums[first] != target:\n        return [-1, -1]\n    return [first, bound(target + 1) - 1]",
+    "example": "([1, 2, 2, 2, 5], 2) \u2192 [1, 3]",
+    "explain": "For integers, the first position of target + 1 is just after the last target.",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The first 2 appears at position 1.",
+      "The run continues through position 3, and position 4 contains 5. Return [1, 3]."
+    ]
+  },
+  {
+    "id": "rotated",
+    "title": "Search a rotated list",
+    "topic": "Searching",
+    "level": "Medium",
+    "prompt": "Search a rotated, ascending list of distinct integers. Return its index or -1. The list is sorted except where the larger values wrap back to the smaller values.",
+    "code": "def solve(nums, target):\n    left, right = 0, len(nums) - 1\n    while left <= right:\n        middle = (left + right) // 2\n        if nums[middle] == target:\n            return middle\n        if nums[left] <= nums[middle]:\n            if nums[left] <= target < nums[middle]:\n                right = middle - 1\n            else:\n                left = middle + 1\n        else:\n            if nums[middle] < target <= nums[right]:\n                left = middle + 1\n            else:\n                right = middle - 1\n    return -1",
+    "example": "([4, 5, 6, 1, 2, 3], 2) \u2192 4",
+    "explain": "One half is sorted. Check whether the target falls inside it before choosing a half.",
+    "time": "O(log n)",
+    "space": "O(1)",
+    "testCount": 4,
+    "exampleSteps": [
+      "The first middle value is 6. The sorted left portion runs from 4 to 6, so 2 cannot be there.",
+      "Search the right side and find 2 at position 4."
+    ]
+  },
+  {
+    "id": "sqrt",
+    "title": "Integer square root",
+    "topic": "Searching",
+    "level": "Easy",
+    "prompt": "For nonnegative integer number, return floor(sqrt(number)) without using square-root functions. Find the largest whole number whose square does not exceed the input.",
+    "code": "def solve(number):\n    left, right = 0, number\n    while left <= right:\n        middle = (left + right) // 2\n        if middle * middle <= number:\n            left = middle + 1\n        else:\n            right = middle - 1\n    return right",
+    "example": "10 \u2192 3",
+    "explain": "Find the last integer whose square does not exceed x.",
+    "time": "O(log(x + 1))",
+    "space": "O(1)",
+    "testCount": 4,
+    "exampleSteps": [
+      "3 squared is 9, which fits within 10.",
+      "4 squared is 16, which is too large. Return 3."
+    ]
+  },
+  {
+    "id": "twosum",
+    "title": "Two Sum",
+    "topic": "Hash maps",
+    "level": "Easy",
+    "prompt": "Return indices of two distinct elements that sum to target. Exactly one pair exists. Use two different positions and return the positions of the matching values.",
+    "code": "def solve(nums, target):\n    seen = {}\n    for index, num in enumerate(nums):\n        complement = target - num\n        if complement in seen:\n            return [seen[complement], index]\n        seen[num] = index",
+    "example": "([2, 7, 11, 15], 9) \u2192 [0, 1]",
+    "explain": "Look up the complement before storing the current value so an element cannot pair with itself.",
+    "time": "O(n) expected",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "After seeing 2 at position 0, remember it.",
+      "When you see 7, its complement is 9 \u2212 7 = 2. Return [0, 1]."
+    ]
+  },
+  {
+    "id": "duplicates",
+    "title": "Contains duplicate",
+    "topic": "Hash maps",
+    "level": "Easy",
+    "prompt": "Return True if any integer occurs more than once. A repeat anywhere in the list makes the answer true.",
+    "code": "def solve(nums):\n    seen = set()\n    for num in nums:\n        if num in seen:\n            return True\n        seen.add(num)\n    return False",
+    "example": "[1, 2, 1] \u2192 True",
+    "explain": "A set gives expected constant-time membership checks.",
+    "time": "O(n) expected",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Remember 1 and then 2 as you scan.",
+      "The next 1 is already remembered, so return True."
+    ]
+  },
+  {
+    "id": "anagram",
+    "title": "Valid anagram",
+    "topic": "Hash maps",
+    "level": "Easy",
+    "prompt": "Return whether two strings containing only lowercase English letters contain the same character counts. The strings may reorder their characters. Each character must appear the same number of times in both.",
+    "code": "def solve(first_text, second_text):\n    if len(first_text) != len(second_text):\n        return False\n    counts = {}\n    for char in first_text:\n        counts[char] = counts.get(char, 0) + 1\n    for char in second_text:\n        if counts.get(char, 0) == 0:\n            return False\n        counts[char] = counts[char] - 1\n    return True",
+    "example": "('anagram', 'nagaram') \u2192 True",
+    "explain": "Count the first string, then consume those counts with the second.",
+    "time": "O(n)",
+    "space": "O(1), 26-letter alphabet",
+    "testCount": 3,
+    "exampleSteps": [
+      "Count three copies of a and one each of g, m, n, and r in anagram.",
+      "nagaram has those same counts, so return True."
+    ]
+  },
+  {
+    "id": "unique",
+    "title": "First unique character",
+    "topic": "Hash maps",
+    "level": "Easy",
+    "prompt": "Return the index of the first non-repeating character, or -1. A character qualifies only if it appears exactly once in the entire string.",
+    "code": "def solve(text):\n    counts = {}\n    for char in text:\n        counts[char] = counts.get(char, 0) + 1\n    for index, char in enumerate(text):\n        if counts[char] == 1:\n            return index\n    return -1",
+    "example": "'leetcode' \u2192 0",
+    "explain": "One pass counts; another pass respects the original order.",
+    "time": "O(n)",
+    "space": "O(k) distinct characters",
+    "testCount": 3,
+    "exampleSteps": [
+      "Count each character in leetcode. The e repeats, but l occurs once.",
+      "The scan starts at l, so the first qualifying position is 0."
+    ]
+  },
+  {
+    "id": "palindrome",
+    "title": "Valid palindrome",
+    "topic": "Two pointers",
+    "level": "Easy",
+    "prompt": "Ignore non-alphanumeric characters and case. Return whether the string is a palindrome. Compare the letters and digits from the outside in, treating uppercase and lowercase as equal.",
+    "code": "def solve(text):\n    left, right = 0, len(text) - 1\n    while left < right:\n        if not text[left].isalnum():\n            left = left + 1\n        elif not text[right].isalnum():\n            right = right - 1\n        elif text[left].lower() != text[right].lower():\n            return False\n        else:\n            left = left + 1\n            right = right - 1\n    return True",
+    "example": "'A man, a plan, a canal: Panama' \u2192 True",
+    "explain": "Skip punctuation at both ends and compare inward.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Ignoring spaces, punctuation, and case gives amanaplanacanalpanama.",
+      "Compare the outer a values, then the m values, and continue toward the middle. Every pair matches."
+    ]
+  },
+  {
+    "id": "mergesorted",
+    "title": "Merge sorted lists",
+    "topic": "Two pointers",
+    "level": "Easy",
+    "prompt": "Merge two ascending lists into one new sorted list. Both input lists are already sorted. Compare their next unused values to build one sorted result.",
+    "code": "def solve(first_list, second_list):\n    result = []\n    first_index = second_index = 0\n    while first_index < len(first_list) and second_index < len(second_list):\n        if first_list[first_index] <= second_list[second_index]:\n            result.append(first_list[first_index])\n            first_index = first_index + 1\n        else:\n            result.append(second_list[second_index])\n            second_index = second_index + 1\n    result.extend(first_list[first_index:])\n    result.extend(second_list[second_index:])\n    return result",
+    "example": "([1, 3], [2, 4]) \u2192 [1, 2, 3, 4]",
+    "explain": "Always take the smaller front element, then append the remaining suffix.",
+    "time": "O(n + m)",
+    "space": "O(n + m)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Take 1 from the first list because it comes before 2.",
+      "Take 2 next, then 3. Append the remaining 4."
+    ]
+  },
+  {
+    "id": "container",
+    "title": "Container with most water",
+    "topic": "Two pointers",
+    "level": "Medium",
+    "prompt": "Nonnegative heights are spaced one unit apart. Return the maximum water area between two lines. The water level is limited by the shorter wall. The width is the distance between the two positions.",
+    "code": "def solve(heights):\n    left, right = 0, len(heights) - 1\n    best = 0\n    while left < right:\n        area = min(heights[left], heights[right]) * (right - left)\n        best = max(best, area)\n        if heights[left] < heights[right]:\n            left = left + 1\n        else:\n            right = right - 1\n    return best",
+    "example": "[1, 8, 6, 2, 5, 4, 8, 3, 7] \u2192 49",
+    "explain": "Move the shorter line: keeping it while shrinking the width cannot improve the area.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The outside walls are 8 positions apart. Their smaller height is 1, so they hold 8 units.",
+      "Move past that shorter wall. Heights 8 and 7 are now 7 positions apart, giving 49, the largest area."
+    ]
+  },
+  {
+    "id": "stock",
+    "title": "Best time to buy and sell",
+    "topic": "Sliding window",
+    "level": "Easy",
+    "prompt": "Return the largest profit from buying once and selling later. Return 0 if no profit is possible. Buy on one day and sell on a later day. Compare each sale against the cheapest earlier purchase.",
+    "code": "def solve(prices):\n    lowest = float('inf')\n    best = 0\n    for price in prices:\n        lowest = min(lowest, price)\n        best = max(best, price - lowest)\n    return best",
+    "example": "[7, 1, 5, 3, 6, 4] \u2192 5",
+    "explain": "Track the lowest price seen so far and the best later sale.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Once the price reaches 1, keep that as the cheapest purchase.",
+      "Selling later at 5 earns 4. Selling at 6 earns 5, the best profit."
+    ]
+  },
+  {
+    "id": "window",
+    "title": "Maximum fixed-window sum",
+    "topic": "Sliding window",
+    "level": "Easy",
+    "prompt": "Given 1 <= window_size <= len(nums), return the maximum sum of any contiguous window_size elements. A window is a group of consecutive values with exactly the requested size.",
+    "code": "def solve(nums, window_size):\n    window = sum(nums[index] for index in range(window_size))\n    best = window\n    for right in range(window_size, len(nums)):\n        window = window + (nums[right] - nums[right - window_size])\n        best = max(best, window)\n    return best",
+    "example": "([2, 1, 5, 1, 3, 2], 3) \u2192 9",
+    "explain": "Slide by adding the incoming value and removing the outgoing one. Initialize the total without a list copy.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The first three values sum to 8. Sliding once replaces 2 with 1, giving 7.",
+      "The next window is [5, 1, 3], which sums to 9. The last window sums to 6."
+    ]
+  },
+  {
+    "id": "substring",
+    "title": "Longest unique substring",
+    "topic": "Sliding window",
+    "level": "Medium",
+    "prompt": "Return the length of the longest substring without repeating characters. Consider only consecutive characters. Move the left edge whenever a duplicate enters the current window.",
+    "code": "def solve(text):\n    last_seen = {}\n    left = best = 0\n    for right, char in enumerate(text):\n        if char in last_seen:\n            left = max(left, last_seen[char] + 1)\n        last_seen[char] = right\n        best = max(best, right - left + 1)\n    return best",
+    "example": "'abcabcbb' \u2192 3",
+    "explain": "Move left past the previous duplicate without ever moving it backward.",
+    "time": "O(n) expected",
+    "space": "O(k) distinct characters",
+    "testCount": 4,
+    "exampleSteps": [
+      "Extend the window from a to ab to abc.",
+      "The next a repeats, so drop the first a and form bca. No later window is longer than 3."
+    ]
+  },
+  {
+    "id": "kadane",
+    "title": "Maximum subarray",
+    "topic": "Common patterns",
+    "level": "Medium",
+    "prompt": "Return the largest sum of a nonempty contiguous subarray. Input is nonempty. Choose one nonempty run of consecutive values. A negative running total can make a fresh start better.",
+    "code": "def solve(nums):\n    current = best = nums[0]\n    for index in range(1, len(nums)):\n        current = max(nums[index], current + nums[index])\n        best = max(best, current)\n    return best",
+    "example": "[-2, 1, -3, 4, -1, 2, 1, -5, 4] \u2192 6",
+    "explain": "At each position, extend the previous subarray or start a new one.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Start a new run at 4 rather than carrying the earlier negative sum.",
+      "Extend through -1, 2, and 1. The run [4, -1, 2, 1] sums to 6, the maximum."
+    ]
+  },
+  {
+    "id": "product",
+    "title": "Product except self",
+    "topic": "Common patterns",
+    "level": "Medium",
+    "prompt": "Return products of all other elements for each index, without division. For each position, multiply all the other values. Keep the answers in input order.",
+    "code": "def solve(nums):\n    result = [1] * len(nums)\n    prefix = 1\n    for index in range(len(nums)):\n        result[index] = prefix\n        prefix = prefix * nums[index]\n    suffix = 1\n    for index in range(len(nums) - 1, -1, -1):\n        result[index] = result[index] * suffix\n        suffix = suffix * nums[index]\n    return result",
+    "example": "[1, 2, 3, 4] \u2192 [24, 12, 8, 6]",
+    "explain": "Multiply the prefix before an element by the suffix after it. This also handles zeroes.",
+    "time": "O(n)",
+    "space": "O(1) auxiliary, O(n) output",
+    "testCount": 4,
+    "exampleSteps": [
+      "For the first position, multiply 2 \u00d7 3 \u00d7 4 to get 24.",
+      "Leaving out 2, 3, and 4 in turn gives 12, 8, and 6."
+    ]
+  },
+  {
+    "id": "brackets",
+    "title": "Valid parentheses",
+    "topic": "Stacks",
+    "level": "Easy",
+    "prompt": "Input contains only ()[]{}. Return whether the brackets are balanced and correctly nested. Every closer must match the most recent opener that is still unmatched.",
+    "code": "def solve(brackets):\n    stack = []\n    pairs = {')': '(', ']': '[', '}': '{'}\n    for char in brackets:\n        if char not in pairs:\n            stack.append(char)\n        elif not stack or stack.pop() != pairs[char]:\n            return False\n    return not stack",
+    "example": "'([])' \u2192 True",
+    "explain": "The most recently opened bracket must be the first one closed.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 4,
+    "exampleSteps": [
+      "Record ( and then [ as unmatched openers.",
+      "] matches [, then ) matches (. Nothing remains unmatched, so return True."
+    ]
+  },
+  {
+    "id": "temperatures",
+    "title": "Daily temperatures",
+    "topic": "Stacks",
+    "level": "Medium",
+    "prompt": "Return how many days until a warmer temperature for each day, or 0 if none exists. For each day, count the days until a strictly warmer temperature. Use zero when there is no warmer day.",
+    "code": "def solve(temperatures):\n    result = [0] * len(temperatures)\n    stack = []\n    for index, temperature in enumerate(temperatures):\n        while stack and temperatures[stack[-1]] < temperature:\n            previous = stack.pop()\n            result[previous] = index - previous\n        stack.append(index)\n    return result",
+    "example": "[73, 74, 75, 71, 69, 72, 76, 73] \u2192 [1, 1, 4, 2, 1, 1, 0, 0]",
+    "explain": "Keep unresolved day indices in a decreasing-temperature stack. Each index enters and leaves once.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "73 is followed immediately by 74, so the first answer is 1.",
+      "75 waits four days for 76. The final 76 and 73 have no later warmer day, so both get 0."
+    ]
+  },
+  {
+    "id": "intervals",
+    "title": "Merge intervals",
+    "topic": "Common patterns",
+    "level": "Medium",
+    "prompt": "Merge overlapping closed intervals. Each interval is [start, end], with start <= end. Each pair gives the start and end of a range. Combine ranges that overlap or touch.",
+    "code": "def solve(intervals):\n    merged = []\n    for start, end in sorted(intervals):\n        if merged and start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged",
+    "example": "[[1, 3], [2, 6], [8, 10]] \u2192 [[1, 6], [8, 10]]",
+    "explain": "Sort by start; any overlap must extend the most recently merged interval.",
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "[1, 3] and [2, 6] overlap, so combine them into [1, 6].",
+      "[8, 10] begins after 6, so keep it separately."
+    ]
+  },
+  {
+    "id": "climb",
+    "title": "Climbing stairs",
+    "topic": "Dynamic programming",
+    "level": "Easy",
+    "prompt": "You can take 1 or 2 steps. Return the number of ways to climb step_count steps, with step_count >= 0 and one empty way for step_count = 0. Two routes differ when they use a different sequence of one-step and two-step moves.",
+    "code": "def solve(step_count):\n    previous, current = 1, 1\n    for _ in range(step_count):\n        previous, current = current, previous + current\n    return previous",
+    "example": "4 \u2192 5",
+    "explain": "Ways to reach a step equal the sum of ways to reach its previous two steps.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 4,
+    "exampleSteps": [
+      "To reach step 3, there are 3 routes. To reach step 2, there are 2 routes.",
+      "A route to step 4 ends with a move from step 3 or step 2. Add 3 + 2 to get 5."
+    ]
+  },
+  {
+    "id": "robber",
+    "title": "House robber",
+    "topic": "Dynamic programming",
+    "level": "Medium",
+    "prompt": "Return the maximum sum of non-adjacent values in a list of nonnegative integers. Choose houses to maximise the total without choosing two neighbouring houses.",
+    "code": "def solve(nums):\n    two_back = one_back = 0\n    for num in nums:\n        two_back, one_back = one_back, max(one_back, two_back + num)\n    return one_back",
+    "example": "[2, 7, 9, 3, 1] \u2192 12",
+    "explain": "For each house, skip it or add its value to the best total from two houses back.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Taking 2 and 9 from positions 0 and 2 gives 11.",
+      "Adding 1 from position 4 gives 12. The two odd-position houses only give 7 + 3 = 10."
+    ]
+  },
+  {
+    "id": "subsets",
+    "title": "Generate subsets",
+    "topic": "Common patterns",
+    "level": "Medium",
+    "prompt": "Return all subsets of distinct integers, in the iterative order shown. Start with the empty subset. A subset can include any combination of the input values, including none of them.",
+    "code": "def solve(nums):\n    result = [[]]\n    for num in nums:\n        new_subsets = []\n        for subset in result:\n            new_subsets.append(subset + [num])\n        result.extend(new_subsets)\n    return result",
+    "example": "[1, 2] \u2192 [[], [1], [2], [1, 2]]",
+    "explain": "Each new value doubles the collection: keep existing subsets, then copy each with the value included.",
+    "time": "O(n \u00d7 2\u207f)",
+    "space": "O(n \u00d7 2\u207f)",
+    "testCount": 2,
+    "exampleSteps": [
+      "Begin with the empty subset. Adding 1 creates [1].",
+      "Adding 2 to copies of the two existing subsets creates [2] and [1, 2]."
+    ]
+  },
+  {
+    "id": "hard-missing-positive",
+    "title": "First missing positive",
+    "topic": "Lists",
+    "level": "Hard",
+    "prompt": "Find the smallest missing positive integer in linear time and constant extra space. You may reorder the input. Only positive values up to the list length need positions in the list. Put each such value where it belongs and look for a gap.",
+    "code": "def solve(nums):\n    length = len(nums)\n    for index in range(length):\n        while 1 <= nums[index] <= length and nums[nums[index] - 1] != nums[index]:\n            target = nums[index] - 1\n            nums[index], nums[target] = nums[target], nums[index]\n    for index, num in enumerate(nums, 1):\n        if index != num:\n            return index\n    return length + 1",
+    "example": "[3, 4, -1, 1] \u2192 2",
+    "explain": "Place each useful value in its own slot. The first wrong slot identifies the gap.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Put 3 at position 2 and 4 at position 3. This brings 1 forward.",
+      "Put 1 at position 0. Position 1 does not contain 2, so 2 is missing."
+    ]
+  },
+  {
+    "id": "hard-reverse-pairs",
+    "title": "Count reverse pairs",
+    "topic": "Lists",
+    "level": "Hard",
+    "prompt": "Count pairs of positions where the earlier value is more than twice the later value in O(n log n) time. Count matching pairs of positions, so equal values at different positions can contribute separately.",
+    "code": "def solve(nums):\n    def split(values):\n        if len(values) < 2:\n            return values, 0\n        middle = len(values) // 2\n        left, left_pairs = split(values[:middle])\n        right, right_pairs = split(values[middle:])\n        right_index = 0\n        for left_value in left:\n            while right_index < len(right) and left_value > 2 * right[right_index]:\n                right_index = right_index + 1\n            left_pairs = left_pairs + right_index\n        from heapq import merge\n        return list(merge(left, right)), left_pairs + right_pairs\n\n    return split(nums)[1]",
+    "example": "[1, 3, 2, 3, 1] \u2192 2",
+    "explain": "Count cross-half pairs with one monotone pointer before merging the halves.",
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "For the 3 at position 1, the final 1 qualifies because 3 > 2 \u00d7 1.",
+      "The 3 at position 3 also qualifies with the final 1. No other pair qualifies."
+    ]
+  },
+  {
+    "id": "hard-median-two",
+    "title": "Median of two sorted lists",
+    "topic": "Searching",
+    "level": "Hard",
+    "prompt": "Return the median of two sorted lists in logarithmic time. At least one list is nonempty. Find the middle of the combined sorted order without merging the whole input in the solution.",
+    "code": "def solve(shorter, longer):\n    if len(shorter) > len(longer):\n        shorter, longer = longer, shorter\n    total = len(shorter) + len(longer)\n    half = (total + 1) // 2\n    lower_limit, upper_limit = 0, len(shorter)\n    while lower_limit <= upper_limit:\n        shorter_cut = (lower_limit + upper_limit) // 2\n        longer_cut = half - shorter_cut\n        shorter_left = shorter[shorter_cut - 1] if shorter_cut else float(\"-inf\")\n        shorter_right = shorter[shorter_cut] if shorter_cut < len(shorter) else float(\"inf\")\n        longer_left = longer[longer_cut - 1] if longer_cut else float(\"-inf\")\n        longer_right = longer[longer_cut] if longer_cut < len(longer) else float(\"inf\")\n        if shorter_left > longer_right:\n            upper_limit = shorter_cut - 1\n        elif longer_left > shorter_right:\n            lower_limit = shorter_cut + 1\n        else:\n            left = max(shorter_left, longer_left)\n            return left if total % 2 else (left + min(shorter_right, longer_right)) / 2",
+    "example": "[1, 3], [2] \u2192 2",
+    "explain": "Binary-search the cut in the shorter list. The two left partitions must contain half the elements.",
+    "time": "O(log(min(m,n) + 1))",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The combined order would be [1, 2, 3].",
+      "There are three values. The middle one is 2."
+    ]
+  },
+  {
+    "id": "hard-split-array",
+    "title": "Minimise the largest block sum",
+    "topic": "Searching",
+    "level": "Hard",
+    "prompt": "Split a nonempty list of nonnegative integers into block_count nonempty contiguous blocks. Return the smallest possible largest block sum. Assume 1 \u2264 block_count \u2264 len(nums). Keep the original order. Choose cut points so the highest block sum is as low as possible.",
+    "code": "def solve(nums, block_count):\n    lower_limit, upper_limit = max(nums), sum(nums)\n    while lower_limit < upper_limit:\n        limit = (lower_limit + upper_limit) // 2\n        blocks, running = 1, 0\n        for value in nums:\n            if running + value > limit:\n                blocks = blocks + 1\n                running = 0\n            running = running + value\n        if blocks <= block_count:\n            upper_limit = limit\n        else:\n            lower_limit = limit + 1\n    return lower_limit",
+    "example": "[7, 2, 5, 10, 8], 2 \u2192 18",
+    "explain": "Greedily pack maximal blocks for each proposed limit. Feasibility is monotone in the limit.",
+    "time": "O(n log(sum(nums) + 1))",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "A limit of 17 forces at least three blocks: [7, 2, 5], [10], [8].",
+      "A limit of 18 allows [7, 2, 5] and [10, 8], with sums 14 and 18."
+    ]
+  },
+  {
+    "id": "hard-equal012",
+    "title": "Equal counts of three symbols",
+    "topic": "Hash maps",
+    "level": "Hard",
+    "prompt": "Given a list containing only 0, 1 and 2, count subarrays in which all three symbols occur equally often. Only consecutive portions count. Within each one, 0, 1, and 2 must occur equally often.",
+    "code": "def solve(nums):\n    counts = [0, 0, 0]\n    seen = {(0, 0): 1}\n    answer = 0\n    for value in nums:\n        counts[value] = counts[value] + 1\n        key = (counts[1] - counts[0], counts[2] - counts[0])\n        answer = answer + seen.get(key, 0)\n        seen[key] = seen.get(key, 0) + 1\n    return answer",
+    "example": "[0, 1, 2, 0, 1, 2] \u2192 5",
+    "explain": "Equal differences at two prefix boundaries mean each symbol increased by the same count.",
+    "time": "O(n) expected",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "All four length-three windows contain one copy of each value.",
+      "The whole length-six window has two of each value. That makes five qualifying portions."
+    ]
+  },
+  {
+    "id": "hard-anagram-pairs",
+    "title": "Count anagrammatic substring pairs",
+    "topic": "Hash maps",
+    "level": "Hard",
+    "prompt": "Count unordered pairs of distinct nonempty substring occurrences that are anagrams. The string contains only lowercase English letters. Count pairs of substring occurrences with the same letters and counts, even if the letters appear in a different order.",
+    "code": "def solve(text):\n    seen = {}\n    answer = 0\n    for start in range(len(text)):\n        counts = [0] * 26\n        for end in range(start, len(text)):\n            counts[ord(text[end]) - ord(\"a\")] = counts[ord(text[end]) - ord(\"a\")] + 1\n            key = tuple(counts)\n            answer = answer + seen.get(key, 0)\n            seen[key] = seen.get(key, 0) + 1\n    return answer",
+    "example": "'abba' \u2192 4",
+    "explain": "Use the full frequency vector as a collision-free anagram signature.",
+    "time": "O(26 n\u00b2)",
+    "space": "O(26 n\u00b2)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The two a occurrences form one pair, and the two b occurrences form another.",
+      "ab pairs with ba, and abb pairs with bba. That makes four pairs in total."
+    ]
+  },
+  {
+    "id": "hard-rainwater",
+    "title": "Trapping rainwater",
+    "topic": "Two pointers",
+    "level": "Hard",
+    "prompt": "Return the total water trapped between unit-width bars of nonnegative integer heights using constant extra space. For each position, the lower of the tallest walls to its left and right sets the water level.",
+    "code": "def solve(heights):\n    left, right = 0, len(heights) - 1\n    left_max = right_max = water = 0\n    while left <= right:\n        if left_max <= right_max:\n            left_max = max(left_max, heights[left])\n            water = water + (left_max - heights[left])\n            left = left + 1\n        else:\n            right_max = max(right_max, heights[right])\n            water = water + (right_max - heights[right])\n            right = right - 1\n    return water",
+    "example": "[4, 2, 0, 3, 2, 5] \u2192 9",
+    "explain": "The smaller confirmed wall determines the water level on its side.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Between the outside walls of heights 4 and 5, the water level is 4.",
+      "The interior heights 2, 0, 3, and 2 hold 2, 4, 1, and 2 units. The sum is 9."
+    ]
+  },
+  {
+    "id": "hard-shortest-sorted-cut",
+    "title": "Shortest deletion to sort",
+    "topic": "Two pointers",
+    "level": "Hard",
+    "prompt": "Return the minimum number of consecutive elements to remove so the remaining list is nondecreasing. Remove one contiguous run. The prefix and suffix that remain must join in nondecreasing order.",
+    "code": "def solve(nums):\n    length = len(nums)\n    if length < 2:\n        return 0\n    right = length - 1\n    while right > 0 and nums[right - 1] <= nums[right]:\n        right = right - 1\n    if right == 0:\n        return 0\n    best, left = right, 0\n    while left < right:\n        while right < length and nums[right] < nums[left]:\n            right = right + 1\n        best = min(best, right - left - 1)\n        left = left + 1\n        if left == length or nums[left] < nums[left - 1]:\n            break\n    return best",
+    "example": "[1, 2, 3, 10, 4, 2, 3, 5] \u2192 3",
+    "explain": "Join each sorted prefix to the earliest compatible portion of the sorted suffix.",
+    "time": "O(n)",
+    "space": "O(1)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Remove [10, 4, 2] to get [1, 2, 3, 3, 5].",
+      "Removing at most two values leaves either 10 before a smaller number or 4 before 2. The minimum is three."
+    ]
+  },
+  {
+    "id": "hard-min-window",
+    "title": "Minimum covering substring",
+    "topic": "Sliding window",
+    "level": "Hard",
+    "prompt": "Return the earliest shortest substring of s that contains every character in t with its multiplicity. Return an empty string if no cover exists or t is empty. A valid window may contain extra characters, but it must cover every required occurrence.",
+    "code": "def solve(source, required):\n    from collections import Counter\n    if not required:\n        return \"\"\n    need = Counter(required)\n    missing = len(required)\n    left = start = 0\n    best = len(source) + 1\n    for right, char in enumerate(source):\n        if need[char] > 0:\n            missing = missing - 1\n        need[char] = need[char] - 1\n        while missing == 0:\n            if right - left + 1 < best:\n                best, start = right - left + 1, left\n            need[source[left]] = need[source[left]] + 1\n            if need[source[left]] > 0:\n                missing = missing + 1\n            left = left + 1\n    return source[start:start + best] if best <= len(source) else \"\"",
+    "example": "'ADOBECODEBANC', 'ABC' \u2192 'BANC'",
+    "explain": "Expand to satisfy all deficits, then shrink until the first required occurrence is lost.",
+    "time": "O(|s| + |t|)",
+    "space": "O(distinct characters)",
+    "testCount": 3,
+    "exampleSteps": [
+      "ADOBEC is the first window containing A, B, and C.",
+      "Later BANC covers all three in four characters. There is no three-character cover, so return BANC."
+    ]
+  },
+  {
+    "id": "hard-exact-distinct",
+    "title": "Subarrays with exactly k distinct values",
+    "topic": "Sliding window",
+    "level": "Hard",
+    "prompt": "Count subarrays with exactly k distinct integers in linear expected time. Count every nonempty consecutive portion containing exactly the requested number of different values.",
+    "code": "def solve(nums, distinct_count):\n    def at_most(limit):\n        if limit < 0:\n            return 0\n        counts = {}\n        left = total = 0\n        for right, incoming in enumerate(nums):\n            counts[incoming] = counts.get(incoming, 0) + 1\n            while len(counts) > limit:\n                outgoing = nums[left]\n                counts[outgoing] = counts[outgoing] - 1\n                if not counts[outgoing]:\n                    del counts[outgoing]\n                left = left + 1\n            total = total + (right - left + 1)\n        return total\n\n    return at_most(distinct_count) - at_most(distinct_count - 1)",
+    "example": "[1, 2, 1, 2, 3], 2 \u2192 7",
+    "explain": "For each right endpoint, count all valid suffixes of the current window. Subtract windows with too few distinct values.",
+    "time": "O(n) expected",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Starting at position 0 gives [1, 2], [1, 2, 1], and [1, 2, 1, 2].",
+      "Starts at positions 1, 2, and 3 contribute 2, 1, and 1 more respectively, for 7 total."
+    ]
+  },
+  {
+    "id": "hard-skyline",
+    "title": "Building skyline",
+    "topic": "Common patterns",
+    "level": "Hard",
+    "prompt": "Given buildings [left, right, height] with left < right and positive height, return [position, height] at every visible skyline change in increasing position order. At each horizontal position, the skyline is the height of the tallest building covering that point.",
+    "code": "def solve(buildings):\n    from heapq import heappop, heappush\n    events = {}\n    for left, right, height in buildings:\n        events.setdefault(left, []).append((-height, right))\n        events.setdefault(right, [])\n    active, result = [], []\n    previous = 0\n    for position in sorted(events):\n        for entry in events[position]:\n            heappush(active, entry)\n        while active and active[0][1] <= position:\n            heappop(active)\n        height = -active[0][0] if active else 0\n        if height != previous:\n            result.append([position, height])\n            previous = height\n    return result",
+    "example": "[[0, 2, 3], [1, 4, 2]] \u2192 [[0, 3], [2, 2], [4, 0]]",
+    "explain": "Sweep all endpoints and lazily remove expired buildings from the height heap.",
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "At position 0 the first building sets height 3. The second starts at 1 but is shorter, so there is no change.",
+      "At 2 the first building ends and height drops to 2. At 4 the second ends and height drops to 0."
+    ]
+  },
+  {
+    "id": "hard-flight-route",
+    "title": "Lexicographically smallest itinerary",
+    "topic": "Common patterns",
+    "level": "Hard",
+    "prompt": "Use every directed ticket once starting at JFK. Return the lexicographically smallest complete airport sequence. A valid itinerary is guaranteed. A ticket can be used once. Among routes that use them all, compare airport codes from the start to break ties.",
+    "code": "def solve(tickets):\n    graph = {}\n    for start, end in sorted(tickets, reverse=True):\n        graph.setdefault(start, []).append(end)\n    stack, itinerary = [\"JFK\"], []\n    while stack:\n        airport = stack[-1]\n        if graph.get(airport):\n            stack.append(graph[airport].pop())\n        else:\n            itinerary.append(stack.pop())\n    return list(reversed(itinerary))",
+    "example": "[['JFK', 'KUL'], ['JFK', 'NRT'], ['NRT', 'JFK']] \u2192 ['JFK', 'NRT', 'JFK', 'KUL']",
+    "explain": "Hierholzer\u2019s algorithm commits vertices from dead ends backward while taking the smallest available edge.",
+    "time": "O(n log n)",
+    "space": "O(n)",
+    "testCount": 2,
+    "exampleSteps": [
+      "Going straight from JFK to KUL would strand the remaining tickets.",
+      "Go from JFK to NRT, return to JFK, then take the final flight to KUL."
+    ]
+  },
+  {
+    "id": "hard-histogram",
+    "title": "Largest histogram rectangle",
+    "topic": "Stacks",
+    "level": "Hard",
+    "prompt": "Find the maximum rectangle area formed by consecutive unit-width histogram bars. A rectangle across several bars can only be as tall as the shortest bar it covers.",
+    "code": "def solve(heights):\n    stack, best = [], 0\n    for index, height in enumerate(heights + [0]):\n        start = index\n        while stack and stack[-1][1] > height:\n            start, old = stack.pop()\n            best = max(best, old * (index - start))\n        stack.append((start, height))\n    return best",
+    "example": "[2, 1, 5, 6, 2, 3] \u2192 10",
+    "explain": "A lower bar closes rectangles whose height is above it. Carry the earliest reusable start forward.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The adjacent bars of heights 5 and 6 support a rectangle of height 5 and width 2.",
+      "Its area is 10. Adding either neighbouring bar would lower the height enough to reduce the area."
+    ]
+  },
+  {
+    "id": "hard-valid-parens",
+    "title": "Longest valid parentheses",
+    "topic": "Stacks",
+    "level": "Hard",
+    "prompt": "Return the length of the longest contiguous well-formed substring of a string of parentheses. The substring must be consecutive, with every opening parenthesis matched in the correct order.",
+    "code": "def solve(parentheses):\n    stack, best = [-1], 0\n    for index, char in enumerate(parentheses):\n        if char == \"(\":\n            stack.append(index)\n        else:\n            stack.pop()\n            if stack:\n                best = max(best, index - stack[-1])\n            else:\n                stack.append(index)\n    return best",
+    "example": "')()())' \u2192 4",
+    "explain": "Keep unmatched open indices and the last invalid closing index as boundaries.",
+    "time": "O(n)",
+    "space": "O(n)",
+    "testCount": 3,
+    "exampleSteps": [
+      "The first ) has no matching opener and cannot start a valid substring.",
+      "The next four characters form ()(). The last ) is unmatched, so the longest valid length is 4."
+    ]
+  },
+  {
+    "id": "hard-balloons",
+    "title": "Burst balloons",
+    "topic": "Dynamic programming",
+    "level": "Hard",
+    "prompt": "Burst all balloons to maximise coins. A burst earns the product of that balloon and its current neighbours, with missing neighbours valued at 1. Values are nonnegative. After a balloon bursts, its former neighbours become adjacent. Choose the order that earns the most coins.",
+    "code": "def solve(nums):\n    values = [1] + nums + [1]\n    boundary_count = len(values)\n    best_interval_coins = [[0] * boundary_count for _ in range(boundary_count)]\n    for width in range(2, boundary_count):\n        for left in range(boundary_count - width):\n            right = left + width\n            best_interval_coins[left][right] = max(\n                best_interval_coins[left][last] + best_interval_coins[last][right]\n                + values[left] * values[last] * values[right]\n                for last in range(left + 1, right)\n            )\n    return best_interval_coins[0][-1]",
+    "example": "[3, 1, 5, 8] \u2192 167",
+    "explain": "Pick the last balloon in each interval so its neighbours are known.",
+    "time": "O(n\u00b3)",
+    "space": "O(n\u00b2)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Burst 1 for 3 \u00d7 1 \u00d7 5 = 15, then 5 for 3 \u00d7 5 \u00d7 8 = 120.",
+      "Burst 3 for 1 \u00d7 3 \u00d7 8 = 24, then 8 for 1 \u00d7 8 \u00d7 1 = 8. The maximum total is 167."
+    ]
+  },
+  {
+    "id": "hard-distinct-subseq",
+    "title": "Count matching subsequences",
+    "topic": "Dynamic programming",
+    "level": "Hard",
+    "prompt": "Count subsequences of s that equal t. Choices with different source indices count separately. You may skip characters, but the chosen indices must stay in order. Different choices of indices count separately.",
+    "code": "def solve(source, target):\n    prefix_match_counts = [1] + [0] * len(target)\n    for char in source:\n        for prefix_length in range(len(target), 0, -1):\n            if target[prefix_length - 1] == char:\n                prefix_match_counts[prefix_length] = prefix_match_counts[prefix_length] + (prefix_match_counts[prefix_length - 1])\n    return prefix_match_counts[-1]",
+    "example": "'rabbbit', 'rabbit' \u2192 3",
+    "explain": "Update target prefixes from right to left so one source character cannot be reused.",
+    "time": "O(|s| \u00d7 |t|)",
+    "space": "O(|t|)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Match r and a at the start and i and t at the end.",
+      "Choose two of the three consecutive b characters. Omitting any one of them gives a different match, so there are 3."
+    ]
+  },
+  {
+    "id": "hard-nested-decode",
+    "title": "Decode nested repeats",
+    "topic": "Recursion",
+    "level": "Hard",
+    "prompt": "Expand a well-formed expression of lowercase letters and positive repeat counts followed by brackets. Counts may have multiple digits. A number repeats the entire bracketed expression that follows it. Expand the innermost brackets first.",
+    "code": "def solve(expression):\n    cursor = 0\n\n    def parse():\n        nonlocal cursor\n        parts = []\n        while cursor < len(expression) and expression[cursor] != \"]\":\n            if expression[cursor].isdigit():\n                start = cursor\n                while expression[cursor].isdigit():\n                    cursor = cursor + 1\n                count = int(expression[start:cursor])\n                cursor = cursor + 1\n                inner = parse()\n                cursor = cursor + 1\n                parts.append(inner * count)\n            else:\n                parts.append(expression[cursor])\n                cursor = cursor + 1\n        return \"\".join(parts)\n\n    return parse()",
+    "example": "'3[a2[c]]' \u2192 'accaccacc'",
+    "explain": "Each recursive call consumes exactly one bracketed region using a shared input cursor.",
+    "time": "O(n + total expanded size across calls)",
+    "space": "O(n + output)",
+    "testCount": 3,
+    "exampleSteps": [
+      "Expand 2[c] into cc. The outer expression then reads 3[acc].",
+      "Repeat acc three times to get accaccacc."
+    ]
+  },
+  {
+    "id": "hard-tree-max-path",
+    "title": "Maximum path sum in a binary tree",
+    "topic": "Recursion",
+    "level": "Hard",
+    "prompt": "A nonempty tree is encoded as (value, left, right), with None for a missing child. Return the maximum sum along any nonempty simple path. A path can start and end anywhere in the tree, following links between neighbouring nodes without revisiting one.",
+    "code": "def solve(tree):\n    best = float(\"-inf\")\n\n    def gain(node):\n        nonlocal best\n        if node is None:\n            return 0\n        value, left, right = node\n        left_gain, right_gain = max(0, gain(left)), max(0, gain(right))\n        best = max(best, value + left_gain + right_gain)\n        return value + max(left_gain, right_gain)\n\n    gain(tree)\n    return best",
+    "example": "(-10, (9, None, None), (20, (15, None, None), (7, None, None))) \u2192 42",
+    "explain": "Return a one-branch gain to the parent, but allow two branches in paths that peak at this node.",
+    "time": "O(n)",
+    "space": "O(height)",
+    "testCount": 2,
+    "exampleSteps": [
+      "At node 20, the path can connect its children 15 and 7.",
+      "That gives 15 + 20 + 7 = 42. Going up through -10 instead would require dropping one branch and gives less."
+    ]
+  },
+  {
+    "id": "hard-expression-results",
+    "title": "All parenthesised expression results",
+    "topic": "Recursion",
+    "level": "Hard",
+    "prompt": "Given a nonempty list of integers and a list of one fewer operators (+, \u2212, *; subtraction uses \"-\"), return sorted results from all full parenthesisations, preserving duplicates. Keep the operands and operators in order. Change only where the parentheses go and keep repeated results.",
+    "code": "def solve(nums, operators):\n    from functools import cache\n    from operator import add, sub, mul\n    apply = {\"+\": add, \"-\": sub, \"*\": mul}\n\n    @cache\n    def results(left, right):\n        if right - left == 1:\n            return [nums[left]]\n        out = []\n        for cut in range(left + 1, right):\n            operation = apply[operators[cut - 1]]\n            for left_result in results(left, cut):\n                for right_result in results(cut, right):\n                    out.append(operation(left_result, right_result))\n        return out\n\n    return sorted(results(0, len(nums)))",
+    "example": "[2, 3, 4, 5], ['*', '-', '*'] \u2192 [-34, -14, -10, -10, 10]",
+    "explain": "Every possible outermost operator splits the expression into two independent recursive ranges.",
+    "time": "Exponential in operand count",
+    "space": "Exponential in operand count",
+    "testCount": 2,
+    "exampleSteps": [
+      "Taking the subtraction first in 2 \u00d7 (3 \u2212 4) \u00d7 5 gives -10. Two full groupings give that value.",
+      "The other groupings, 2 \u00d7 (3 \u2212 (4 \u00d7 5)), (2 \u00d7 3) \u2212 (4 \u00d7 5), and ((2 \u00d7 3) \u2212 4) \u00d7 5, give -34, -14, and 10."
+    ]
+  },
+  {
+    "id": "hard-queens",
+    "title": "Count N-Queens placements",
+    "topic": "Backtracking",
+    "level": "Hard",
+    "prompt": "Return how many ways board_size queens can be placed on a board_size \u00d7 board_size board so no pair attacks. Count one empty placement when board_size is zero. Place one queen in each row. Two queens attack if they share a column or either diagonal. Column positions in this example start at zero.",
+    "code": "def solve(board_size):\n    used_columns = set()\n    used_down_diagonals = set()\n    used_up_diagonals = set()\n\n    def place(row):\n        if row == board_size:\n            return 1\n\n        count = 0\n        for column in range(board_size):\n            down_diagonal = row - column\n            up_diagonal = row + column\n            if column in used_columns:\n                continue\n            if down_diagonal in used_down_diagonals:\n                continue\n            if up_diagonal in used_up_diagonals:\n                continue\n\n            used_columns.add(column)\n            used_down_diagonals.add(down_diagonal)\n            used_up_diagonals.add(up_diagonal)\n            count = count + place(row + 1)\n            used_columns.remove(column)\n            used_down_diagonals.remove(down_diagonal)\n            used_up_diagonals.remove(up_diagonal)\n        return count\n\n    return place(0)",
+    "example": "4 \u2192 2",
+    "explain": "Try a safe column in each row. Squares on the same diagonal share row minus column or row plus column. Undo each placement after counting its branch.",
+    "time": "O(n \u00d7 n!) upper bound",
+    "space": "O(n)",
+    "testCount": 4,
+    "exampleSteps": [
+      "On a four-by-four board, placing the first queen in column 1 allows the next rows to use columns 3, 0, and 2.",
+      "Starting in column 2 gives the mirror placement [2, 0, 3, 1]. Starts at columns 0 and 3 lead to dead ends, so the count is 2."
+    ]
+  },
+  {
+    "id": "hard-partition-group_count",
+    "title": "Partition into equal-sum groups",
+    "topic": "Backtracking",
+    "level": "Hard",
+    "prompt": "Determine whether positive integers can be partitioned into group_count nonempty groups of equal sum. Assume 1 \u2264 group_count \u2264 len(nums). Every value must belong to exactly one group. Groups can use values from anywhere in the input.",
+    "code": "def solve(nums, group_count):\n    total = sum(nums)\n    target = total // group_count\n    remainder = total % group_count\n    values = sorted(nums, reverse=True)\n    if remainder or values[0] > target:\n        return False\n    groups = [0] * group_count\n\n    def place(value_index):\n        if value_index == len(values):\n            return True\n        tried = set()\n        for group_index, total in enumerate(groups):\n            if total in tried or total + values[value_index] > target:\n                continue\n            tried.add(total)\n            groups[group_index] = groups[group_index] + values[value_index]\n            if place(value_index + 1):\n                return True\n            groups[group_index] = groups[group_index] - values[value_index]\n        return False\n\n    return place(0)",
+    "example": "[4, 3, 2, 3, 5, 2, 1], 4 \u2192 True",
+    "explain": "Place heavy elements first and skip equivalent bucket states at each depth.",
+    "time": "O(k\u207f) worst case",
+    "space": "O(nk) worst case",
+    "testCount": 3,
+    "exampleSteps": [
+      "The values sum to 20. Four equal groups must each sum to 5.",
+      "Choose [5], [4, 1], [3, 2], and [3, 2]. Every value is used, so return True."
+    ]
+  },
+  {
+    "id": "hard-add-operators",
+    "title": "Insert operators to hit a target",
+    "topic": "Backtracking",
+    "level": "Hard",
+    "prompt": "Insert +, -, or * between some digits of a nonempty digit string. Return all expressions evaluating to target in lexicographic order. No multi-digit operand may start with zero. Keep the digits in order and use normal operator precedence. Joining adjacent digits creates a single operand.",
+    "code": "def solve(digits, target):\n    results = []\n\n    def choose(digit_index, expression, value, last):\n        if digit_index == len(digits):\n            if value == target:\n                results.append(expression)\n            return\n        for end in range(digit_index + 1, len(digits) + 1):\n            if end > digit_index + 1 and digits[digit_index] == \"0\":\n                break\n            part = digits[digit_index:end]\n            num = int(part)\n            if digit_index == 0:\n                choose(end, part, num, num)\n            else:\n                choose(end, expression + \"+\" + part, value + num, num)\n                choose(end, expression + \"-\" + part, value - num, -num)\n                product = last * num\n                choose(end, expression + \"*\" + part, value - last + product, product)\n\n    choose(0, \"\", 0, 0)\n    return sorted(results)",
+    "example": "'123', 6 \u2192 ['1*2*3', '1+2+3']",
+    "explain": "Track the last signed term so multiplication can replace it without evaluating the whole expression.",
+    "time": "Exponential in digit count",
+    "space": "O(n\u00b2) stack plus output",
+    "testCount": 3,
+    "exampleSteps": [
+      "Using only addition gives 1 + 2 + 3 = 6.",
+      "Using only multiplication gives 1 \u00d7 2 \u00d7 3 = 6. These are the only matches, returned in lexicographic order."
+    ]
+  }
+]

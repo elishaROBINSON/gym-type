@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Learn Python interview patterns by typing tested DSA solutions."><title>PythonLoop — Interview patterns, at your fingertips</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ui.css"></head><body><div class="landscape" aria-hidden="true"><canvas id="landscapeCanvas"></canvas></div>
+<header><a class="logo" href="./"><span class="mark">py<span>_</span></span> pythonloop</a><nav role="tablist" aria-label="Practice sections"><button id="practiceTab" role="tab" aria-controls="practiceView" aria-selected="true" tabindex="0" class="selected">practice</button><button id="libraryTab" role="tab" aria-controls="libraryView" aria-selected="false" tabindex="-1">problem library <span class="count" id="libraryCount"></span></button><button id="progressTab" role="tab" aria-controls="progressView" aria-selected="false" tabindex="-1">progress</button></nav><div class="scene-controls" role="group" aria-label="Scenery settings"><button id="landscapeScene" aria-label="Show next landscape scene">nature</button><button id="motion" aria-label="Pause background animation" aria-pressed="false">motion on</button><button id="theme" aria-label="Toggle light theme">◐</button></div></header>
+<main><section id="practiceView" role="tabpanel" aria-labelledby="practiceTab">
+<div class="toolbar"><label>focus <select id="topic" aria-label="Topic"><option>All patterns</option></select></label><label>level <select id="level" aria-label="Difficulty"><option>All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label><label>order <select id="order" aria-label="Problem order"><option value="sequence">guided</option><option value="shuffle">shuffle</option><option value="weak">needs practice</option></select></label><button id="resetSession">restart session</button></div>
+<div class="flow-stats"><span id="sessionSolved">0 problems</span><span id="accuracy">100% accuracy</span><span id="timer">00:00</span><span class="endless">∞ endless</span></div>
+<div class="problem-heading"><div class="problem-line"><span id="problemTopic"></span><span class="separator">/</span><h1 id="title"></h1><span id="difficulty" class="badge"></span></div>
+<p id="prompt" class="problem-statement"></p>
+<div class="worked-example">
+<h2>Worked example</h2>
+<code id="example"></code>
+<ol id="exampleSteps"></ol>
+</div></div>
+<div class="editor-panel"><div id="editorShell"><div id="numbers" aria-hidden="true"></div><div class="code-area" id="codeArea"><pre id="code" aria-hidden="true"></pre><textarea id="input" aria-label="Type the Python solution" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div><div class="editor-status"><span id="feedback" role="status">Start typing</span><span id="percent">0%</span></div><div class="completion-track"><span id="fill"></span></div></div>
+<div class="flow-controls"><label><input type="checkbox" id="autoIndent" checked> auto indent</label><input type="checkbox" id="autoNext" checked hidden><div class="problem-actions" role="group" aria-label="Problem actions"><button id="restartProblem" title="Restart this solution">restart problem</button><button id="next">skip problem</button></div></div>
+<div class="shortcuts"><span><kbd>enter</kbd> new line <span>·</span> <kbd>tab</kbd> 4 spaces <span>·</span> <kbd>esc</kbd> restart</span><span id="position"></span></div>
+<details id="explanation" class="reference"><summary>Solution approach</summary><div class="reference-body"><p id="explain"></p><div class="costs"><div><span>TIME</span><code id="time"></code></div><div><span>SPACE</span><code id="space"></code></div></div><span id="tested"></span><p class="practice-note">Type the reference solution. Code is not executed here.</p></div></details>
+</section>
+<section id="libraryView" role="tabpanel" aria-labelledby="libraryTab" hidden><p class="eyebrow">A SMALL, DELIBERATE COLLECTION</p><h1>Your interview toolkit.</h1><p class="subtitle"><span id="libraryDescription"></span> Tested Python solutions across core interview patterns.</p><div class="library-filters" role="search" aria-label="Filter problem library">
+<label>Search titles <input id="librarySearch" type="search" placeholder="e.g. binary search"></label>
+<label>Topic <select id="libraryTopic"><option value="">All topics</option></select></label>
+<label>Difficulty <select id="libraryLevel"><option value="">All levels</option><option>Easy</option><option>Medium</option><option>Hard</option></select></label>
+</div><p id="libraryResults" role="status" class="subtitle"></p><div id="library"></div></section>
+<section id="progressView" role="tabpanel" aria-labelledby="progressTab" hidden><p class="eyebrow">REPETITION ADDS UP</p><h1>Your patterns are taking shape.</h1><div id="progressStats"></div><h2>Practice by pattern</h2><p class="subtitle">A clean completion means no mistyped characters in that attempt.</p><div id="progressTopics"></div><h2>Recent completions</h2><div id="history"></div></section>
+<div id="error" hidden role="alert">The problem library couldn’t load. <button onclick="location.reload()">Try again</button></div>
+</main><footer><span>pythonloop <span class="dim">/ practice makes familiar</span> · <a class="art-credit" href="credits.html">artwork credits</a></span><span>Python 3 · <span id="footerCount"></span> · progress saved on this device</span><span><a href="https://news.gymtype.dev/">Newsletter</a> · <a href="/privacy.html">Privacy &amp; storage</a> · <button type="button" id="privacySettings">Privacy notice</button></span></footer><script src="ui.js"></script><script src="pace.js"></script><script src="field-character.js"></script><script src="landscape.js"></script><script src="engine.js"></script><script src="app.js"></script><aside id="privacyNotice" class="privacy-notice" aria-label="Privacy notice" hidden>
+<p>GymType saves your practice progress, theme, and motion preference in this browser. Advertising is currently off.</p>
+<a href="/privacy.html">Privacy &amp; storage</a>
+<button type="button" id="dismissPrivacy">Got it</button>
+</aside>
+<template id="adsense-pending-consent">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7822515707634710" crossorigin="anonymous"></script>
+</template>
+<script src="/privacy.js" defer></script></body></html>

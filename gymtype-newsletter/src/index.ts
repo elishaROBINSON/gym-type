@@ -79,14 +79,15 @@ You are receiving this because you subscribed at gymtype.dev.
 } satisfies ExportedHandler<Env>;
 
 async function subscribe(request: Request, env: Env): Promise<Response> {
-	let body: { email?: string };
+	let body: { email?: string; consent?: boolean };
 	try {
 		body = await request.json();
 	} catch {
 		return json({ error: "Invalid request." }, 400);
 	}
 
-	const email = (body.email ?? "").trim().toLowerCase();
+	const email = typeof body?.email === "string" ? body.email.trim().toLowerCase() : "";
+	if (body?.consent !== true) return json({ error: "Please agree to receive the newsletter." }, 400);
 	if (!EMAIL_RE.test(email)) return json({ error: "Enter a valid email address." }, 400);
 
 	const existing = await env.DB.prepare("SELECT status FROM subscribers WHERE email = ?")
@@ -103,7 +104,7 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
 			.bind(token, email)
 			.run();
 	} else {
-		await env.DB.prepare("INSERT INTO subscribers (email, token) VALUES (?, ?)")
+		await env.DB.prepare("INSERT INTO subscribers (email, token, status) VALUES (?, ?, 'pending')")
 			.bind(email, token)
 			.run();
 	}

@@ -17,7 +17,7 @@
     {
       "binding": "DB",
       "database_name": "gymtype-newsletter",
-      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID"
+      "database_id": "1956238f-d44f-4ed1-9542-8206e0056558"
     }
   ],
 
@@ -42,6 +42,6 @@
 
   "vars": {
     "SENDER_ADDRESS": "news@gymtype.dev",
-    "SITE_URL": "https://gymtype.dev"
+    "SITE_URL": "https://news.gymtype.dev"
   }
 }
