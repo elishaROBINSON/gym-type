@@ -1,4 +1,4 @@
-import { signupPage, messagePage } from "./pages";
+import { signupPage, messagePage, confirmationPage } from "./pages";
 
 export interface Env {
 	EMAIL: SendEmail;
@@ -7,6 +7,8 @@ export interface Env {
 	SENDER_ADDRESS: string;
 	SITE_URL: string;
 	ADMIN_TOKEN: string;
+	TURNSTILE_SECRET_KEY: string;
+	TURNSTILE_SITE_KEY: string;
 }
 
 interface SendJob {
@@ -25,9 +27,12 @@ export default {
 		const url = new URL(request.url);
 		const { pathname } = url;
 
-		if (request.method === "GET" && pathname === "/") return signupPage();
+		if (request.method === "GET" && pathname === "/") return signupPage(env.TURNSTILE_SITE_KEY);
 		if (request.method === "POST" && pathname === "/api/subscribe") return subscribe(request, env);
-		if (request.method === "GET" && pathname === "/confirm") return confirm(url, env);
+		if (pathname === "/confirm") {
+			if (request.method === "GET") return confirmationPage();
+			if (request.method === "POST") return confirm(url, env);
+		}
 		if (request.method === "GET" && pathname === "/unsubscribe") return unsubscribe(url, env);
 		if (request.method === "POST" && pathname === "/api/campaigns") return startCampaign(request, env);
 		if (request.method === "GET" && pathname === "/api/stats") return stats(request, env);
@@ -38,6 +43,14 @@ export default {
 	async queue(batch: MessageBatch<SendJob>, env: Env): Promise<void> {
 		for (const msg of batch.messages) {
 			const job = msg.body;
+			const token = new URL(job.unsubscribeUrl).searchParams.get("token");
+			const eligible = await env.DB.prepare(
+				"SELECT 1 FROM subscribers WHERE email = ? AND token = ? AND status = 'confirmed' AND verified_opt_in_at IS NOT NULL",
+			).bind(job.email, token).first();
+			if (!eligible) {
+				msg.ack();
+				continue;
+			}
 
 			const html = `${job.html}
 <hr style="border:none;border-top:1px solid #ddd;margin:24px 0">
@@ -79,7 +92,7 @@ You are receiving this because you subscribed at gymtype.dev.
 } satisfies ExportedHandler<Env>;
 
 async function subscribe(request: Request, env: Env): Promise<Response> {
-	let body: { email?: string; consent?: boolean };
+	let body: { email?: string; consent?: boolean; turnstileToken?: string };
 	try {
 		body = await request.json();
 	} catch {
@@ -90,24 +103,42 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
 	if (body?.consent !== true) return json({ error: "Please agree to receive the newsletter." }, 400);
 	if (!EMAIL_RE.test(email)) return json({ error: "Enter a valid email address." }, 400);
 
-	const existing = await env.DB.prepare("SELECT status FROM subscribers WHERE email = ?")
-		.bind(email)
-		.first<{ status: string }>();
-
-	if (existing?.status === "confirmed") {
-		return json({ ok: true, message: "You are already subscribed." });
+	if (!env.TURNSTILE_SECRET_KEY) return json({ error: "Signup temporarily unavailable." }, 503);
+	const challenge = body.turnstileToken;
+	if (typeof challenge !== "string" || !challenge || challenge.length > 2048) {
+		return json({ error: "Complete the bot check and try again." }, 400);
+	}
+	try {
+		const verification = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+			method: "POST",
+			body: new URLSearchParams({ secret: env.TURNSTILE_SECRET_KEY, response: challenge }),
+			signal: AbortSignal.timeout(5000),
+		});
+		if (!verification.ok) return json({ error: "Bot check unavailable. Try again shortly." }, 503);
+		const result = await verification.json<{ success?: boolean; hostname?: string; action?: string }>();
+		if (!result.success || result.hostname !== new URL(env.SITE_URL).hostname || result.action !== "newsletter_signup") {
+			return json({ error: "Complete the bot check and try again." }, 400);
+		}
+	} catch {
+		return json({ error: "Bot check unavailable. Try again shortly." }, 503);
 	}
 
 	const token = crypto.randomUUID();
-	if (existing) {
-		await env.DB.prepare("UPDATE subscribers SET status = 'pending', token = ? WHERE email = ?")
-			.bind(token, email)
-			.run();
-	} else {
-		await env.DB.prepare("INSERT INTO subscribers (email, token, status) VALUES (?, ?, 'pending')")
-			.bind(email, token)
-			.run();
-	}
+	const reservation = await env.DB.prepare(`
+		INSERT INTO subscribers (email, token, status, confirmation_requested_at)
+		VALUES (?, ?, 'pending', datetime('now'))
+		ON CONFLICT(email) DO UPDATE SET
+			token = excluded.token,
+			status = 'pending',
+			confirmation_requested_at = excluded.confirmation_requested_at,
+			verified_opt_in_at = NULL
+		WHERE NOT (subscribers.status = 'confirmed' AND subscribers.verified_opt_in_at IS NOT NULL)
+		  AND (subscribers.confirmation_requested_at IS NULL
+		       OR subscribers.confirmation_requested_at <= datetime('now', '-15 minutes'))
+	`).bind(email, token).run();
+
+	const accepted = { ok: true, message: "If a confirmation is needed, check your inbox. Please wait 15 minutes before retrying." };
+	if (!reservation.meta.changes) return json(accepted);
 
 	const confirmUrl = `${env.SITE_URL}/confirm?token=${token}`;
 	try {
@@ -124,7 +155,7 @@ async function subscribe(request: Request, env: Env): Promise<Response> {
 		return json({ error: "We could not send the confirmation email. Try again shortly." }, 502);
 	}
 
-	return json({ ok: true, message: "Check your inbox to confirm." });
+	return json(accepted);
 }
 
 async function confirm(url: URL, env: Env): Promise<Response> {
@@ -132,7 +163,7 @@ async function confirm(url: URL, env: Env): Promise<Response> {
 	if (!token) return messagePage("Missing token", "That link is incomplete.", 400);
 
 	const res = await env.DB.prepare(
-		"UPDATE subscribers SET status = 'confirmed', confirmed_at = datetime('now') WHERE token = ? AND status = 'pending'",
+		"UPDATE subscribers SET status = 'confirmed', confirmed_at = datetime('now'), verified_opt_in_at = datetime('now') WHERE token = ? AND status = 'pending' AND confirmation_requested_at >= datetime('now', '-24 hours')",
 	)
 		.bind(token)
 		.run();
@@ -161,7 +192,7 @@ async function unsubscribe(url: URL, env: Env): Promise<Response> {
 
 async function startCampaign(request: Request, env: Env): Promise<Response> {
 	const auth = request.headers.get("Authorization") ?? "";
-	if (auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "Unauthorized" }, 401);
+	if (!env.ADMIN_TOKEN || auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "Unauthorized" }, 401);
 
 	let body: { subject?: string; html?: string; text?: string };
 	try {
@@ -176,7 +207,7 @@ async function startCampaign(request: Request, env: Env): Promise<Response> {
 
 	const campaignId = crypto.randomUUID();
 	const { results } = await env.DB.prepare(
-		"SELECT email, token FROM subscribers WHERE status = 'confirmed'",
+		"SELECT email, token FROM subscribers WHERE status = 'confirmed' AND verified_opt_in_at IS NOT NULL",
 	).all<{ email: string; token: string }>();
 
 	if (!results.length) return json({ campaignId, queued: 0 });
@@ -202,7 +233,7 @@ async function startCampaign(request: Request, env: Env): Promise<Response> {
 
 async function stats(request: Request, env: Env): Promise<Response> {
 	const auth = request.headers.get("Authorization") ?? "";
-	if (auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "Unauthorized" }, 401);
+	if (!env.ADMIN_TOKEN || auth !== `Bearer ${env.ADMIN_TOKEN}`) return json({ error: "Unauthorized" }, 401);
 
 	const { results } = await env.DB.prepare(
 		"SELECT status, COUNT(*) AS count FROM subscribers GROUP BY status",

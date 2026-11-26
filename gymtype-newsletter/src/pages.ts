@@ -23,14 +23,16 @@ const shell = (body: string) => `<!doctype html>
 <body>${body}</body>
 </html>`;
 
-export function signupPage(): Response {
+export function signupPage(siteKey: string): Response {
 	const html = shell(`
   <h1>GymType</h1>
   <p class="sub">Training tips and product updates. No spam, unsubscribe anytime.</p>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <form id="f">
     <input id="email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
     <button id="b" type="submit">Subscribe</button>
     <label style="flex-basis:100%"><input id="consent" type="checkbox" required> Email me GymType training tips and product updates. I can unsubscribe anytime.</label>
+    <div class="cf-turnstile" data-sitekey="${siteKey}" data-action="newsletter_signup"></div>
   </form>
   <p><a href="https://gymtype.dev/privacy.html">Privacy notice</a></p>
   <div id="msg" role="status" aria-live="polite"></div>
@@ -47,7 +49,7 @@ export function signupPage(): Response {
         const res = await fetch('/api/subscribe', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ email: document.getElementById('email').value, consent: document.getElementById('consent').checked }),
+          body: JSON.stringify({ email: document.getElementById('email').value, consent: document.getElementById('consent').checked, turnstileToken: new FormData(f).get('cf-turnstile-response') }),
         });
         const data = await res.json();
         msg.className = res.ok ? 'ok' : 'err';
@@ -57,6 +59,7 @@ export function signupPage(): Response {
         msg.className = 'err';
         msg.textContent = 'Network error. Try again.';
       } finally {
+        window.turnstile?.reset();
         btn.disabled = false;
       }
     });
@@ -72,5 +75,13 @@ export function messagePage(title: string, body: string, status = 200): Response
 	return new Response(html, {
 		status,
 		headers: { "content-type": "text/html; charset=utf-8" },
+	});
+}
+
+export function confirmationPage(): Response {
+	return new Response(shell(`<h1>Confirm your subscription</h1>
+<p>Click Confirm to receive GymType training tips and product updates.</p>
+<form method="post"><button type="submit">Confirm subscription</button></form>`), {
+		headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "referrer-policy": "no-referrer" },
 	});
 }

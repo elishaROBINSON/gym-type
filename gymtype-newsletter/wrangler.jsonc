@@ -41,6 +41,7 @@
   },
 
   "vars": {
+    "TURNSTILE_SITE_KEY": "0x4AAAAAAGTiOdHFt7gOpbij",
     "SENDER_ADDRESS": "news@gymtype.dev",
     "SITE_URL": "https://news.gymtype.dev"
   }
