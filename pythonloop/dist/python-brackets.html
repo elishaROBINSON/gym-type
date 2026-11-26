@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Valid parentheses | GymType</title><meta name="description" content="Input contains only ()[]{}. Return whether the brackets are balanced and correctly nested. Every closer must match the most recent opener that is still unmatched."><link rel="canonical" href="https://gymtype.dev/python-brackets.html"><link rel="stylesheet" href="/practice-guides.css"><link rel="icon" type="image/png" sizes="64x64" href="/gymtype-favicon.png"></head><body><header><nav aria-label="Main navigation"><a href="/">GymType</a><a href="/python-practice.html">Python practice guides</a></nav></header><main><article><p>Stacks · Easy</p><h1>Valid parentheses</h1><p>Input contains only ()[]{}. Return whether the brackets are balanced and correctly nested. Every closer must match the most recent opener that is still unmatched.</p><h2>Worked example</h2><p><code>&#39;([])&#39; → True</code></p><ol><li>Record ( and then [ as unmatched openers.</li><li>] matches [, then ) matches (. Nothing remains unmatched, so return True.</li></ol><h2>Python solution</h2><pre><code>def solve(brackets):
+    stack = []
+    pairs = {&#39;)&#39;: &#39;(&#39;, &#39;]&#39;: &#39;[&#39;, &#39;}&#39;: &#39;{&#39;}
+    for char in brackets:
+        if char not in pairs:
+            stack.append(char)
+        elif not stack or stack.pop() != pairs[char]:
+            return False
+    return not stack</code></pre><p>The most recently opened bracket must be the first one closed.</p><p>Time: <code>O(n)</code> · Space: <code>O(n)</code></p><p><a href="/">Practise in GymType</a></p></article></main><footer><a href="/privacy.html">Privacy &amp; storage</a> · <a href="/credits.html">Artwork credits</a></footer></body></html>

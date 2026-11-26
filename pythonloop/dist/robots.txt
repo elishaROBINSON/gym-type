@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gymtype.dev/sitemap.xml

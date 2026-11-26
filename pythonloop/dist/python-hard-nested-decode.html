@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Decode nested repeats | GymType</title><meta name="description" content="Expand a well-formed expression of lowercase letters and positive repeat counts followed by brackets. Counts may have multiple digits. A number repeats the entire bracketed expression that follows it. Expand the innermost brackets first."><link rel="canonical" href="https://gymtype.dev/python-hard-nested-decode.html"><link rel="stylesheet" href="/practice-guides.css"><link rel="icon" type="image/png" sizes="64x64" href="/gymtype-favicon.png"></head><body><header><nav aria-label="Main navigation"><a href="/">GymType</a><a href="/python-practice.html">Python practice guides</a></nav></header><main><article><p>Recursion · Hard</p><h1>Decode nested repeats</h1><p>Expand a well-formed expression of lowercase letters and positive repeat counts followed by brackets. Counts may have multiple digits. A number repeats the entire bracketed expression that follows it. Expand the innermost brackets first.</p><h2>Worked example</h2><p><code>&#39;3[a2[c]]&#39; → &#39;accaccacc&#39;</code></p><ol><li>Expand 2[c] into cc. The outer expression then reads 3[acc].</li><li>Repeat acc three times to get accaccacc.</li></ol><h2>Python solution</h2><pre><code>def solve(expression):
+    cursor = 0
+
+    def parse():
+        nonlocal cursor
+        parts = []
+        while cursor &lt; len(expression) and expression[cursor] != &quot;]&quot;:
+            if expression[cursor].isdigit():
+                start = cursor
+                while expression[cursor].isdigit():
+                    cursor = cursor + 1
+                count = int(expression[start:cursor])
+                cursor = cursor + 1
+                inner = parse()
+                cursor = cursor + 1
+                parts.append(inner * count)
+            else:
+                parts.append(expression[cursor])
+                cursor = cursor + 1
+        return &quot;&quot;.join(parts)
+
+    return parse()</code></pre><p>Each recursive call consumes exactly one bracketed region using a shared input cursor.</p><p>Time: <code>O(n + total expanded size across calls)</code> · Space: <code>O(n + output)</code></p><p><a href="/">Practise in GymType</a></p></article></main><footer><a href="/privacy.html">Privacy &amp; storage</a> · <a href="/credits.html">Artwork credits</a></footer></body></html>

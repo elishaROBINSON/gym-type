@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Count N-Queens placements | GymType</title><meta name="description" content="Return how many ways board_size queens can be placed on a board_size × board_size board so no pair attacks. Count one empty placement when board_size is zero. Place one queen in each row. Two queens attack if they share a column or either diagonal. Column positions in this example start at zero."><link rel="canonical" href="https://gymtype.dev/python-hard-queens.html"><link rel="stylesheet" href="/practice-guides.css"><link rel="icon" type="image/png" sizes="64x64" href="/gymtype-favicon.png"></head><body><header><nav aria-label="Main navigation"><a href="/">GymType</a><a href="/python-practice.html">Python practice guides</a></nav></header><main><article><p>Backtracking · Hard</p><h1>Count N-Queens placements</h1><p>Return how many ways board_size queens can be placed on a board_size × board_size board so no pair attacks. Count one empty placement when board_size is zero. Place one queen in each row. Two queens attack if they share a column or either diagonal. Column positions in this example start at zero.</p><h2>Worked example</h2><p><code>4 → 2</code></p><ol><li>On a four-by-four board, placing the first queen in column 1 allows the next rows to use columns 3, 0, and 2.</li><li>Starting in column 2 gives the mirror placement [2, 0, 3, 1]. Starts at columns 0 and 3 lead to dead ends, so the count is 2.</li></ol><h2>Python solution</h2><pre><code>def solve(board_size):
+    used_columns = set()
+    used_down_diagonals = set()
+    used_up_diagonals = set()
+
+    def place(row):
+        if row == board_size:
+            return 1
+
+        count = 0
+        for column in range(board_size):
+            down_diagonal = row - column
+            up_diagonal = row + column
+            if column in used_columns:
+                continue
+            if down_diagonal in used_down_diagonals:
+                continue
+            if up_diagonal in used_up_diagonals:
+                continue
+
+            used_columns.add(column)
+            used_down_diagonals.add(down_diagonal)
+            used_up_diagonals.add(up_diagonal)
+            count = count + place(row + 1)
+            used_columns.remove(column)
+            used_down_diagonals.remove(down_diagonal)
+            used_up_diagonals.remove(up_diagonal)
+        return count
+
+    return place(0)</code></pre><p>Try a safe column in each row. Squares on the same diagonal share row minus column or row plus column. Undo each placement after counting its branch.</p><p>Time: <code>O(n × n!) upper bound</code> · Space: <code>O(n)</code></p><p><a href="/">Practise in GymType</a></p></article></main><footer><a href="/privacy.html">Privacy &amp; storage</a> · <a href="/credits.html">Artwork credits</a></footer></body></html>

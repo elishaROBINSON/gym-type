@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Valid palindrome | GymType</title><meta name="description" content="Ignore non-alphanumeric characters and case. Return whether the string is a palindrome. Compare the letters and digits from the outside in, treating uppercase and lowercase as equal."><link rel="canonical" href="https://gymtype.dev/python-palindrome.html"><link rel="stylesheet" href="/practice-guides.css"><link rel="icon" type="image/png" sizes="64x64" href="/gymtype-favicon.png"></head><body><header><nav aria-label="Main navigation"><a href="/">GymType</a><a href="/python-practice.html">Python practice guides</a></nav></header><main><article><p>Two pointers · Easy</p><h1>Valid palindrome</h1><p>Ignore non-alphanumeric characters and case. Return whether the string is a palindrome. Compare the letters and digits from the outside in, treating uppercase and lowercase as equal.</p><h2>Worked example</h2><p><code>&#39;A man, a plan, a canal: Panama&#39; → True</code></p><ol><li>Ignoring spaces, punctuation, and case gives amanaplanacanalpanama.</li><li>Compare the outer a values, then the m values, and continue toward the middle. Every pair matches.</li></ol><h2>Python solution</h2><pre><code>def solve(text):
+    left, right = 0, len(text) - 1
+    while left &lt; right:
+        if not text[left].isalnum():
+            left = left + 1
+        elif not text[right].isalnum():
+            right = right - 1
+        elif text[left].lower() != text[right].lower():
+            return False
+        else:
+            left = left + 1
+            right = right - 1
+    return True</code></pre><p>Skip punctuation at both ends and compare inward.</p><p>Time: <code>O(n)</code> · Space: <code>O(1)</code></p><p><a href="/">Practise in GymType</a></p></article></main><footer><a href="/privacy.html">Privacy &amp; storage</a> · <a href="/credits.html">Artwork credits</a></footer></body></html>
