@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worked Python examples | GymType</title>
+<meta name="description" content="Walk through a Python binary search and explore more worked coding examples.">
+<link rel="canonical" href="https://gymtype.dev/examples">
+<link rel="icon" type="image/png" sizes="64x64" href="/gymtype-favicon.png">
+<link rel="stylesheet" href="/practice-guides.css">
+</head>
+<body>
+<header><nav aria-label="Main navigation"><a href="/">GymType</a><a href="/python-practice.html">Practice guides</a></nav></header>
+<main>
+<article aria-labelledby="walkthrough-title">
+  <h1 id="walkthrough-title">Worked Python example: binary search</h1>
+  <p>Binary search finds a value in a sorted list by cutting the remaining search range in half after each comparison. Return the value’s zero-based index, or <code>-1</code> if it is missing.</p>
+  <h2>Find 13 in <code>[2, 5, 8, 13, 21]</code></h2>
+  <ol>
+    <li>Start with indices 0 through 4. The middle index is 2, where the value is 8. Since 13 is larger, keep indices 3 through 4.</li>
+    <li>The middle of the remaining range rounds down to index 3. Its value is 13, so return 3.</li>
+  </ol>
+  <h2>Python solution</h2>
+  <pre tabindex="0" aria-label="Binary search Python code"><code>def binary_search(sorted_values, target):
+    left_index = 0
+    right_index = len(sorted_values) - 1
+
+    while left_index &lt;= right_index:
+        middle_index = (left_index + right_index) // 2
+        middle_value = sorted_values[middle_index]
+
+        if middle_value == target:
+            return middle_index
+        if middle_value &lt; target:
+            left_index = middle_index + 1
+        else:
+            right_index = middle_index - 1
+
+    return -1</code></pre>
+  <p>If the target is absent or the list is empty, the left index eventually passes the right index. Each comparison halves the search range, so the worst-case time is logarithmic and the extra space is constant.</p>
+  <p><a href="/python-practice.html">Browse all 10 Python practice guides</a></p>
+</article>
+</main>
+<footer><a href="/privacy.html">Privacy &amp; storage</a> · <a href="/credits.html">Artwork credits</a></footer>
+</body>
+</html>

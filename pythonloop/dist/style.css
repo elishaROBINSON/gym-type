@@ -21,11 +21,3 @@ body{isolation:isolate}.ambient{position:fixed;inset:0;z-index:-1;overflow:hidde
 .newsletter-prompt>div{flex:1 1 15rem}
 .newsletter-prompt h2,.newsletter-prompt p{margin:0;font-size:.94rem}
 .newsletter-prompt a,.newsletter-prompt button{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline}
-
-.practice-walkthrough { max-width: 46rem; margin: 3rem auto 1rem; padding: clamp(1rem, 3vw, 2rem); background: Canvas; color: CanvasText; border-radius: .75rem; line-height: 1.6; }
-.practice-walkthrough h2, .practice-walkthrough h3 { margin: 1em 0 .45em; line-height: 1.3; }
-.practice-walkthrough h2 { margin-top: 0; }
-.practice-walkthrough p, .practice-walkthrough ol { margin: .65em 0; }
-.practice-walkthrough ol { padding-inline-start: 1.5em; }
-.practice-walkthrough pre { overflow: auto; padding: 1em; border: 1px solid GrayText; border-radius: .5rem; }
-.practice-walkthrough a { color: LinkText; text-decoration: underline; }
