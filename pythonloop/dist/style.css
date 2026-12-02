@@ -21,3 +21,5 @@ body{isolation:isolate}.ambient{position:fixed;inset:0;z-index:-1;overflow:hidde
 .newsletter-prompt>div{flex:1 1 15rem}
 .newsletter-prompt h2,.newsletter-prompt p{margin:0;font-size:.94rem}
 .newsletter-prompt a,.newsletter-prompt button{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline}
+
+.privacy-notice label { display: block; line-height: 1.45; }

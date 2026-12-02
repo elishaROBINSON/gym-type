@@ -60,6 +60,15 @@ export default {
     if (new URL(request.url).pathname === '/api/analytics') {
       return captureAnalytics(request, env);
     }
+    if (new URL(request.url).pathname === '/api/replay-config') return replayConfig(request, env);
     return env.ASSETS.fetch(request);
   },
 };
+
+function replayConfig(request, env) {
+  if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+  if (!env.POSTHOG_PROJECT_TOKEN || !env.POSTHOG_HOST) return new Response(null, { status: 503 });
+  return Response.json({ token: env.POSTHOG_PROJECT_TOKEN, host: env.POSTHOG_HOST }, {
+    headers: { 'Cache-Control': 'no-store' },
+  });
+}
