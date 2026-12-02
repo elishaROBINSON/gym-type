@@ -1,23 +1,47 @@
-const privacyNotice = document.getElementById('privacyNotice');
-const privacySettings = document.getElementById('privacySettings');
-const dismissPrivacy = document.getElementById('dismissPrivacy');
-const noticeKey = 'gymtype-privacy-notice-v1';
+const notice = document.getElementById('privacyNotice');
+const settings = document.getElementById('privacySettings');
+const accept = document.getElementById('acceptAnalytics');
+const decline = document.getElementById('dismissPrivacy');
+const key = 'gymtype-analytics-consent-v1';
+let consent;
+let sessionId;
+let viewed = false;
 
-let dismissed = false;
-try {
-  dismissed = localStorage.getItem(noticeKey) === 'dismissed';
-} catch {}
-privacyNotice.hidden = dismissed;
+try { consent = localStorage.getItem(key); } catch {}
+notice.hidden = consent === 'granted' || consent === 'denied';
 
-privacySettings.addEventListener('click', () => {
-  privacyNotice.hidden = false;
-  dismissPrivacy.focus();
+function capture(event) {
+  if (consent !== 'granted' || !crypto.randomUUID) return;
+  sessionId ??= crypto.randomUUID();
+  void fetch('/api/analytics', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event, sessionId }),
+    keepalive: true,
+    credentials: 'omit',
+  }).catch(() => {});
+}
+
+function capturePageView() {
+  if (consent !== 'granted' || viewed) return;
+  viewed = true;
+  capture('$pageview');
+}
+
+function save(value) {
+  consent = value;
+  if (value === 'denied') sessionId = undefined;
+  try { localStorage.setItem(key, value); } catch {}
+  notice.hidden = true;
+  settings.focus();
+  capturePageView();
+}
+
+settings.addEventListener('click', () => {
+  notice.hidden = false;
+  accept.focus();
 });
-
-dismissPrivacy.addEventListener('click', () => {
-  try {
-    localStorage.setItem(noticeKey, 'dismissed');
-  } catch {}
-  privacyNotice.hidden = true;
-  privacySettings.focus();
-});
+accept.addEventListener('click', () => save('granted'));
+decline.addEventListener('click', () => save('denied'));
+window.addEventListener('gymtype:drill-completed', () => capture('drill_completed'));
+capturePageView();

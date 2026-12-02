@@ -2,12 +2,20 @@
   "name": "gymtype-practice",
   "compatibility_date": "2026-11-26",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/analytics"
+    ]
   },
   "routes": [
     {
       "pattern": "gymtype.dev",
       "custom_domain": true
     }
-  ]
+  ],
+  "main": "src/worker.mjs",
+  "keep_vars": true,
+  "workers_dev": false,
+  "preview_urls": false
 }
