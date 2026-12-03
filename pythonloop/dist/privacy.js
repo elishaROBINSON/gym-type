@@ -11,13 +11,13 @@ let viewed = false;
 try { consent = localStorage.getItem(key); } catch {}
 notice.hidden = consent === 'granted' || consent === 'denied';
 
-function capture(event) {
+function capture(event, properties, replayId) {
   if (consent !== 'granted' || !crypto.randomUUID) return;
   sessionId ??= crypto.randomUUID();
   void fetch('/api/analytics', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event, sessionId }),
+    body: JSON.stringify({ event, sessionId, properties, replayId }),
     keepalive: true,
     credentials: 'omit',
   }).catch(() => {});
@@ -55,9 +55,9 @@ decline.addEventListener('click', () => save('denied'));
 window.addEventListener('gymtype:drill-completed', () => capture('drill_completed'));
 window.addEventListener('gymtype:practice-action', ({ detail }) => {
   if (consent !== 'granted') return;
-  void replayModule?.then(module => {
-    if (consent === 'granted') module?.capturePracticeAction(detail);
-  }).catch(() => {});
+  if (replayModule) {
+    void replayModule.then(module => capture(detail.event, detail.properties, module?.currentReplayId()));
+  } else capture(detail.event, detail.properties);
 });
 capturePageView();
 updateReplay();
