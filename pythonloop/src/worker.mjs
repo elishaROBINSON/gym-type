@@ -3,6 +3,7 @@ const practiceEvents = new Set([
   'practice_typing_recovered', 'practice_typing_progress', 'practice_drill_finished',
   'practice_view_changed',
 ]);
+const campaignSources = ['linkedin', 'reddit', 'hackernews', 'hacker-news', 'hn', 'devto', 'dev.to', 'peerlist', 'devhunt', 'producthunt', 'product-hunt', 'alternativeto', 'libhunt', 'discord', 'wordpress', 'x', 'twitter', 'newsletter'];
 const views = ['practice', 'library', 'progress'];
 const reasons = ['opened', 'advance', 'auto_advance', 'skip', 'restart', 'reset_session', 'filter_change', 'order_change', 'library'];
 
@@ -18,6 +19,7 @@ function practiceProperties(data) {
   if (views.includes(p.to_view)) fields.to_view = p.to_view;
   if ([25, 50, 75].includes(p.milestone)) fields.milestone = p.milestone;
   if (typeof p.had_errors === 'boolean') fields.had_errors = p.had_errors;
+  if (data.event === 'practice_typing_started' && typeof p.is_repeat_drill === 'boolean') fields.is_repeat_drill = p.is_repeat_drill;
   if (typeof data.replayId === 'string' && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(data.replayId)) {
     fields.$session_id = data.replayId;
   }
@@ -76,6 +78,7 @@ async function captureAnalytics(request, env) {
           $current_url: url.origin + '/',
           $process_person_profile: false,
           $geoip_disable: true,
+          ...(campaignSources.includes(data.utmSource) ? { utm_source: data.utmSource } : {}),
           ...(practiceEvents.has(data.event) ? practiceProperties(data) : {}),
         },
       }),

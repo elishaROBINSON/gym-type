@@ -7,6 +7,7 @@ const input = $('input');
 function persist(){try{localStorage.setItem('pythonloop-v1',JSON.stringify(progress));}catch{}}
 function filtered(){return problems.filter(p => ($('topic').value === 'All patterns' || p.topic === $('topic').value) && ($('level').value === 'All levels' || p.level === $('level').value));}
 function setFeedback(message, state=''){$('feedback').textContent=message;$('feedback').className=state;}
+let lastCompletedDrillId;
 let attemptStarted = false;
 let attemptErrored = false;
 let attemptRecovered = false;
@@ -38,7 +39,8 @@ function openProblem(problem, focus=true, reason='opened'){
   $('explain').textContent=problem.explain; $('explanation').open=false; $('tested').textContent=problem.testCount+' example & edge-case tests passed';
   const lines=target.split('\n').length; $('numbers').textContent=Array.from({length:lines},(_,i)=>i+1).join('\n');
   input.style.height=lines*parseFloat(getComputedStyle(input).lineHeight)+'px'; $('next').textContent='skip problem';
-  setFeedback('Type the highlighted character'); paint(); updatePosition();
+  $('practiceHandoff').textContent = 'Type the highlighted character to begin.';
+  setFeedback('Ready'); paint(); updatePosition();
   $('editorShell').scrollTop=0; $('editorShell').scrollLeft=0; if(focus)input.focus({preventScroll:true});
   practiceSignal('practice_drill_opened', { reason, previous_drill_id: previousDrill });
 }
@@ -107,7 +109,8 @@ function changed(count=true){
   const mismatch=TypingEngine.mismatch(value,target);
   if (value && !attemptStarted) {
     attemptStarted = true;
-    practiceSignal('practice_typing_started');
+    $('practiceHandoff').textContent = 'Match the highlighted solution.';
+    practiceSignal('practice_typing_started', { is_repeat_drill: Boolean(lastCompletedDrillId && current.id !== lastCompletedDrillId) });
   }
   if (mismatch >= 0 && !attemptErrored) {
     attemptErrored = true;
@@ -135,9 +138,19 @@ function complete(){
   progress.history.unshift({id:current.id,title:current.title,clean:!mistakes,date:new Date().toISOString()});progress.history=progress.history.slice(0,30);persist();
   updateStats();$('next').textContent='next problem';
   window.dispatchEvent(new CustomEvent('gymtype:drill-completed',{detail:{sessionCompletions:session.solved}}));
+  lastCompletedDrillId = current.id;
   practiceSignal('practice_drill_finished', { had_errors: mistakes > 0 });
   setFeedback(mistakes?'✓ Solution complete — well corrected':'✓ Solution complete — clean typing','good');
-  if($('autoNext').checked){const completedTitle=current.title;next('auto_advance');setFeedback('✓ '+completedTitle+' · keep going','good');}
+  const completedTitle=current.title;
+  if ($('autoNext').checked) {
+    next('auto_advance');
+    const advanceHint = current.title === completedTitle
+      ? 'Type the highlighted character to begin.'
+      : 'Next: ' + current.title + '. Type the highlighted character to begin.';
+    $('practiceHandoff').textContent = 'Completed: ' + completedTitle + '. ' + advanceHint;
+  } else {
+    $('practiceHandoff').textContent = 'Completed: ' + completedTitle + '. Press Enter or choose next problem.';
+  }
 }
 function next(reason = busy ? 'advance' : 'skip'){
   let list=filtered();if(!list.length){setFeedback('No problems at this level. Choose another filter.');return;}

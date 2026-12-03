@@ -9,6 +9,9 @@ let lastEventTime = 0;
 let consent;
 let sessionId;
 let viewed = false;
+const campaignSources = ['linkedin', 'reddit', 'hackernews', 'hacker-news', 'hn', 'devto', 'dev.to', 'peerlist', 'devhunt', 'producthunt', 'product-hunt', 'alternativeto', 'libhunt', 'discord', 'wordpress', 'x', 'twitter', 'newsletter'];
+const requestedSource = new URLSearchParams(location.search).get('utm_source')?.trim().toLowerCase();
+const utmSource = campaignSources.includes(requestedSource) ? requestedSource : undefined;
 
 try { consent = localStorage.getItem(key); } catch {}
 notice.hidden = consent === 'granted' || consent === 'denied';
@@ -20,7 +23,7 @@ function capture(event, properties, replayId) {
   void fetch('/api/analytics', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event, sessionId, properties, replayId, occurredAt: lastEventTime }),
+    body: JSON.stringify({ event, sessionId, properties, replayId, utmSource, occurredAt: lastEventTime }),
     keepalive: true,
     credentials: 'omit',
   }).catch(() => {});
