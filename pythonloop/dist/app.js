@@ -7,7 +7,23 @@ const input = $('input');
 function persist(){try{localStorage.setItem('pythonloop-v1',JSON.stringify(progress));}catch{}}
 function filtered(){return problems.filter(p => ($('topic').value === 'All patterns' || p.topic === $('topic').value) && ($('level').value === 'All levels' || p.level === $('level').value));}
 function setFeedback(message, state=''){$('feedback').textContent=message;$('feedback').className=state;}
-function openProblem(problem, focus=true){
+let attemptStarted = false;
+let attemptErrored = false;
+let attemptRecovered = false;
+let nextMilestone = 25;
+
+function practiceSignal(event, properties = {}) {
+  window.dispatchEvent(new CustomEvent('gymtype:practice-action', {
+    detail: { event, properties: { drill_id: current?.id, topic: current?.topic, difficulty: current?.level, ...properties } },
+  }));
+}
+
+function openProblem(problem, focus=true, reason='opened'){
+  const previousDrill = current?.id;
+  attemptStarted = false;
+  attemptErrored = false;
+  attemptRecovered = false;
+  nextMilestone = 25;
   for(const id of ['topic','level','order'])$(id).dispatchEvent(new Event('ui:sync'));
   clearTimeout(timeout); current=problem; target=problem.code; previous=''; mistakes=0; busy=false; input.readOnly=false; input.value='';
   $('title').textContent=problem.title; $('prompt').textContent=problem.prompt; $('problemTopic').textContent=problem.topic;
@@ -24,6 +40,7 @@ function openProblem(problem, focus=true){
   input.style.height=lines*parseFloat(getComputedStyle(input).lineHeight)+'px'; $('next').textContent='skip problem';
   setFeedback('Type the highlighted character'); paint(); updatePosition();
   $('editorShell').scrollTop=0; $('editorShell').scrollLeft=0; if(focus)input.focus({preventScroll:true});
+  practiceSignal('practice_drill_opened', { reason, previous_drill_id: previousDrill });
 }
 function paint(follow=true){
   if(!current)return;
@@ -88,6 +105,25 @@ function changed(count=true){
   if(count){const m=TypingEngine.measure(previous,value,target);session.chars+=m.chars;session.errors+=m.errors;mistakes+=m.errors;}
   previous=value; if(value)session.started=true; paint();updateStats();
   const mismatch=TypingEngine.mismatch(value,target);
+  if (value && !attemptStarted) {
+    attemptStarted = true;
+    practiceSignal('practice_typing_started');
+  }
+  if (mismatch >= 0 && !attemptErrored) {
+    attemptErrored = true;
+    practiceSignal('practice_typing_error');
+  } else if (value && mismatch < 0 && attemptErrored && !attemptRecovered) {
+    attemptRecovered = true;
+    practiceSignal('practice_typing_recovered');
+  }
+  if (mismatch < 0 && value !== target) {
+    const percent = Math.floor(100 * value.length / target.length);
+    const milestone = Math.min(75, Math.floor(percent / 25) * 25);
+    if (milestone >= nextMilestone) {
+      practiceSignal('practice_typing_progress', { milestone });
+      nextMilestone = milestone + 25;
+    }
+  }
   if(value===target){complete();return;}
   if(mismatch>=0){const line=target.slice(0,mismatch).split('\n').length;setFeedback('Typo on line '+line+' — move the caret to edit or backspace','bad');}
   else if(value.length){setFeedback('Looking good. Keep your rhythm.');}
@@ -99,10 +135,11 @@ function complete(){
   progress.history.unshift({id:current.id,title:current.title,clean:!mistakes,date:new Date().toISOString()});progress.history=progress.history.slice(0,30);persist();
   updateStats();$('next').textContent='next problem';
   window.dispatchEvent(new CustomEvent('gymtype:drill-completed',{detail:{sessionCompletions:session.solved}}));
+  practiceSignal('practice_drill_finished', { had_errors: mistakes > 0 });
   setFeedback(mistakes?'✓ Solution complete — well corrected':'✓ Solution complete — clean typing','good');
-  if($('autoNext').checked){const completedTitle=current.title;next();setFeedback('✓ '+completedTitle+' · keep going','good');}
+  if($('autoNext').checked){const completedTitle=current.title;next('auto_advance');setFeedback('✓ '+completedTitle+' · keep going','good');}
 }
-function next(){
+function next(reason = busy ? 'advance' : 'skip'){
   let list=filtered();if(!list.length){setFeedback('No problems at this level. Choose another filter.');return;}
   const candidates=list.filter(p=>p.id!==current?.id);const options=candidates.length?candidates:list;
   let chosen;
@@ -112,14 +149,14 @@ function next(){
     return ((pb?.errors||0)/(1+(pb?.clean||0)))-((pa?.errors||0)/(1+(pa?.clean||0))) || (pa?.completions||0)-(pb?.completions||0);
   })[0];
   else chosen=list[(list.findIndex(p=>p.id===current?.id)+1)%list.length];
-  openProblem(chosen);
+  openProblem(chosen, true, reason);
 }
 input.addEventListener('input',event=>{
   if(!busy&&event.inputType==='insertText'&&!event.isComposing&&event.data?.length===1)window.dispatchEvent(new Event('pythonloop:typed'));
   changed();
 });
 input.addEventListener('keydown',event=>{
-  if(event.key==='Escape'){event.preventDefault();openProblem(current);return;}
+  if(event.key==='Escape'){event.preventDefault();openProblem(current, true, 'restart');return;}
   if(busy){if(event.key==='Enter'){event.preventDefault();next();}return;}
   if(event.key==='Tab'){
     event.preventDefault();input.setRangeText('    ',input.selectionStart,input.selectionEnd,'end');changed();
@@ -132,15 +169,17 @@ input.addEventListener('keydown',event=>{
 
   }
 });
-$('restartProblem').onclick=()=>openProblem(current);
-$('next').onclick=next;
+$('restartProblem').onclick=()=>openProblem(current, true, 'restart');
+$('next').onclick=()=>next();
 $('autoNext').onchange=()=>{if(!$('autoNext').checked)clearTimeout(timeout);};
-$('resetSession').onclick=()=>{session={solved:0,chars:0,errors:0,seconds:0,started:false};updateStats();openProblem(filtered()[0]||problems[0]);};
+$('resetSession').onclick=()=>{session={solved:0,chars:0,errors:0,seconds:0,started:false};updateStats();openProblem(filtered()[0]||problems[0], true, 'reset_session');};
 for(const id of ['topic','level'])$(id).onchange=()=>{
-  const list=filtered();if(list.length)openProblem(list[0]);else{ $('level').value='All levels';openProblem(filtered()[0]);setFeedback('No problems at that level; showing all levels.');}
+  const list=filtered();if(list.length)openProblem(list[0], true, 'filter_change');else{ $('level').value='All levels';openProblem(filtered()[0], true, 'filter_change');setFeedback('No problems at that level; showing all levels.');}
 };
-$('order').onchange=()=>next();
+$('order').onchange=()=>next('order_change');
 function show(view){
+  const previousView = ['practice','library','progress'].find(id => !$(id+'View').hidden);
+  if (view !== previousView) practiceSignal('practice_view_changed', { from_view: previousView, to_view: view });
   clearTimeout(timeout);
   for(const id of ['practice','library','progress']){$(id+'View').hidden=id!==view;$(id+'Tab').classList.toggle('selected',id===view);$(id+'Tab').setAttribute('aria-selected',String(id===view));$(id+'Tab').tabIndex=id===view?0:-1;}
   if(view==='practice'){if(busy)setFeedback('✓ Complete — select next problem to continue','good');else input.focus({preventScroll:true});}
@@ -175,7 +214,7 @@ function renderLibrary(){
       const title=document.createElement('strong');title.textContent=p.title;
       const level=document.createElement('span');level.textContent=p.level;
       const status=document.createElement('span');status.textContent=progress.items[p.id]?.completions?'practised '+progress.items[p.id].completions+'×':'not yet';
-      const button=document.createElement('button');button.textContent='practice';button.setAttribute('aria-label','Practice '+p.title);button.onclick=()=>{$('topic').value='All patterns';$('level').value='All levels';show('practice');openProblem(p);window.scrollTo({top:0,behavior:'smooth'});};row.append(title,level,status,button);root.append(row);
+      const button=document.createElement('button');button.textContent='practice';button.setAttribute('aria-label','Practice '+p.title);button.onclick=()=>{$('topic').value='All patterns';$('level').value='All levels';show('practice');openProblem(p, true, 'library');window.scrollTo({top:0,behavior:'smooth'});};row.append(title,level,status,button);root.append(row);
     }
   }
 }

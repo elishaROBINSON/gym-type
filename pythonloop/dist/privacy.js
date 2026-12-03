@@ -2,22 +2,13 @@ const notice = document.getElementById('privacyNotice');
 const settings = document.getElementById('privacySettings');
 const accept = document.getElementById('acceptAnalytics');
 const decline = document.getElementById('dismissPrivacy');
-const analyticsChoice = document.getElementById('analyticsConsent');
-const replayChoice = document.getElementById('replayConsent');
-const replayKey = 'gymtype-replay-consent-v1';
-let replayConsent;
+const key = 'gymtype-posthog-consent-v1';
 let replayModule;
-const key = 'gymtype-analytics-consent-v1';
 let consent;
 let sessionId;
 let viewed = false;
 
-try {
-  consent = localStorage.getItem(key);
-  replayConsent = localStorage.getItem(replayKey);
-} catch {}
-analyticsChoice.checked = consent === 'granted';
-replayChoice.checked = replayConsent === 'granted';
+try { consent = localStorage.getItem(key); } catch {}
 notice.hidden = consent === 'granted' || consent === 'denied';
 
 function capture(event) {
@@ -39,19 +30,15 @@ function capturePageView() {
 }
 
 function updateReplay() {
-  if (replayConsent === 'granted') {
+  if (consent === 'granted') {
     replayModule ??= import('/replay.js').catch(() => { replayModule = undefined; });
   }
-  void replayModule?.then(module => module?.setReplayEnabled(replayConsent === 'granted')).catch(() => {});
+  void replayModule?.then(module => module?.setReplayEnabled(consent === 'granted')).catch(() => {});
 }
 
-function save(value, replayValue) {
-  replayConsent = replayValue;
-  replayChoice.checked = replayValue === 'granted';
-  analyticsChoice.checked = value === 'granted';
-  try { localStorage.setItem(replayKey, replayValue); } catch {}
-  updateReplay();
+function save(value) {
   consent = value;
+  updateReplay();
   if (value === 'denied') sessionId = undefined;
   try { localStorage.setItem(key, value); } catch {}
   notice.hidden = true;
@@ -63,9 +50,14 @@ settings.addEventListener('click', () => {
   notice.hidden = false;
   accept.focus();
 });
-accept.addEventListener('click', () => save(analyticsChoice.checked ? 'granted' : 'denied', replayChoice.checked ? 'granted' : 'denied'));
-decline.addEventListener('click', () => save('denied', 'denied'));
+accept.addEventListener('click', () => save('granted'));
+decline.addEventListener('click', () => save('denied'));
 window.addEventListener('gymtype:drill-completed', () => capture('drill_completed'));
+window.addEventListener('gymtype:practice-action', ({ detail }) => {
+  if (consent !== 'granted') return;
+  void replayModule?.then(module => {
+    if (consent === 'granted') module?.capturePracticeAction(detail);
+  }).catch(() => {});
+});
 capturePageView();
-
 updateReplay();

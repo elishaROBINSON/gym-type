@@ -1,6 +1,7 @@
 let enabled = false;
 let sdk;
 let loading;
+const pending = [];
 
 async function loadRecorder() {
   const response = await fetch('/api/replay-config', { credentials: 'omit' });
@@ -27,7 +28,7 @@ async function loadRecorder() {
     advanced_disable_feature_flags: true,
     disable_session_recording: true,
     session_recording: {
-      blockSelector: '.editor-panel, #librarySearch, #privacyNotice, #newsletterPrompt',
+      blockSelector: '#editorShell, #librarySearch, #privacyNotice, #newsletterPrompt',
       maskAllInputs: true,
       recordCanvas: false,
       recordCrossOriginIframes: false,
@@ -37,7 +38,10 @@ async function loadRecorder() {
     enable_recording_console_log: false,
     loaded(client) {
       sdk = client;
-      if (enabled) sdk.startSessionRecording();
+      if (enabled) {
+        sdk.startSessionRecording();
+        for (const action of pending.splice(0)) capturePracticeAction(action);
+      }
       else sdk.opt_out_capturing();
     },
   }, 'posthog']);
@@ -54,6 +58,7 @@ async function loadRecorder() {
 
 export function setReplayEnabled(value) {
   enabled = value;
+  if (!enabled) pending.length = 0;
   if (sdk) {
     if (enabled) {
       sdk.opt_in_capturing({ captureEventName: false });
@@ -64,5 +69,14 @@ export function setReplayEnabled(value) {
     }
   } else if (enabled && !loading) {
     loading = loadRecorder().catch(() => {}).finally(() => { loading = undefined; });
+  }
+}
+
+export function capturePracticeAction({ event, properties }) {
+  if (!enabled) return;
+  if (sdk) {
+    sdk.capture(event, { ...properties, $current_url: location.origin + '/', $geoip_disable: true });
+  } else if (pending.length < 20) {
+    pending.push({ event, properties });
   }
 }
