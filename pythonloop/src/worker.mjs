@@ -59,6 +59,9 @@ async function captureAnalytics(request, env) {
     return new Response(null, { status: 400 });
   }
 
+  const now = Date.now();
+  const occurredAt = Number.isSafeInteger(data.occurredAt) && Math.abs(now - data.occurredAt) <= 300_000
+    ? data.occurredAt : now;
   try {
     const result = await fetch(new URL('/i/v0/e/', env.POSTHOG_HOST), {
       method: 'POST',
@@ -68,6 +71,7 @@ async function captureAnalytics(request, env) {
         api_key: env.POSTHOG_PROJECT_TOKEN,
         event: data.event,
         distinct_id: data.sessionId,
+        timestamp: new Date(occurredAt).toISOString(),
         properties: {
           $current_url: url.origin + '/',
           $process_person_profile: false,

@@ -4,6 +4,8 @@ const accept = document.getElementById('acceptAnalytics');
 const decline = document.getElementById('dismissPrivacy');
 const key = 'gymtype-posthog-consent-v1';
 let replayModule;
+let replay;
+let lastEventTime = 0;
 let consent;
 let sessionId;
 let viewed = false;
@@ -14,10 +16,11 @@ notice.hidden = consent === 'granted' || consent === 'denied';
 function capture(event, properties, replayId) {
   if (consent !== 'granted' || !crypto.randomUUID) return;
   sessionId ??= crypto.randomUUID();
+  lastEventTime = Math.max(Date.now(), lastEventTime + 1);
   void fetch('/api/analytics', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ event, sessionId, properties, replayId }),
+    body: JSON.stringify({ event, sessionId, properties, replayId, occurredAt: lastEventTime }),
     keepalive: true,
     credentials: 'omit',
   }).catch(() => {});
@@ -33,13 +36,19 @@ function updateReplay() {
   if (consent === 'granted') {
     replayModule ??= import('/replay.js').catch(() => { replayModule = undefined; });
   }
-  void replayModule?.then(module => module?.setReplayEnabled(consent === 'granted')).catch(() => {});
+  void replayModule?.then(module => {
+    replay = module;
+    replay?.setReplayEnabled(consent === 'granted');
+  }).catch(() => {});
 }
 
 function save(value) {
   consent = value;
   updateReplay();
-  if (value === 'denied') sessionId = undefined;
+  if (value === 'denied') {
+    sessionId = undefined;
+    viewed = false;
+  }
   try { localStorage.setItem(key, value); } catch {}
   notice.hidden = true;
   settings.focus();
@@ -55,9 +64,7 @@ decline.addEventListener('click', () => save('denied'));
 window.addEventListener('gymtype:drill-completed', () => capture('drill_completed'));
 window.addEventListener('gymtype:practice-action', ({ detail }) => {
   if (consent !== 'granted') return;
-  if (replayModule) {
-    void replayModule.then(module => capture(detail.event, detail.properties, module?.currentReplayId()));
-  } else capture(detail.event, detail.properties);
+  capture(detail.event, detail.properties, replay?.currentReplayId());
 });
 capturePageView();
 updateReplay();
