@@ -6,7 +6,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/analytics",
-      "/api/replay-config"
+      "/api/replay-config",
+      "/api/privacy-policy"
     ]
   },
   "routes": [

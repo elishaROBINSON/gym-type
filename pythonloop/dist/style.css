@@ -23,3 +23,9 @@ body{isolation:isolate}.ambient{position:fixed;inset:0;z-index:-1;overflow:hidde
 .newsletter-prompt a,.newsletter-prompt button{display:inline-flex;align-items:center;min-height:44px;color:var(--text);text-decoration:underline}
 
 .privacy-notice label { display: block; line-height: 1.45; }
+
+.privacy-notice form { margin: 0.65rem 0; }
+.privacy-notice fieldset { display: grid; gap: 0.5rem; border: 0; padding: 0; margin: 0 0 0.6rem; }
+.privacy-notice legend { font-weight: 600; margin-bottom: 0.35rem; }
+.privacy-notice fieldset label { display: block; }
+.privacy-notice fieldset label span { display: block; font-size: 0.85em; padding-left: 1.35rem; }

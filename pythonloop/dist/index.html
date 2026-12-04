@@ -32,10 +32,19 @@
 <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fgymtype.dev%2F&amp;text=Practise%20Python%20with%20GymType" target="_blank" rel="noopener noreferrer">X</a> ·
 <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fgymtype.dev%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a> ·
 <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgymtype.dev%2F&amp;title=Practise%20Python%20with%20GymType" target="_blank" rel="noopener noreferrer">Reddit</a>
-</span></footer><script src="ui.js"></script><script src="pace.js"></script><script src="field-character.js"></script><script src="landscape.js"></script><script src="engine.js"></script><script src="newsletter.js"></script><script src="app.js"></script><aside id="privacyNotice" class="privacy-notice" aria-label="Privacy notice" hidden>
-<p>Allow PostHog to count visits and drills and record how you use the practice page? We hide the typing area and search field in recordings. You can change your choice any time.</p>
+</span></footer><script src="ui.js"></script><script src="pace.js"></script><script src="field-character.js"></script><script src="landscape.js"></script><script src="engine.js"></script><script src="newsletter.js"></script><script src="app.js"></script><aside id="privacyNotice" class="privacy-notice" aria-label="Privacy preferences" hidden>
+<p id="privacyMessage">Choose what to share with PostHog. GymType works with all three options turned off.</p>
+<form id="privacyChoices">
+<fieldset>
+<legend>Optional tracking</legend>
+<label><input id="privacyAudience" type="checkbox"> Audience counts <span>Page views and recognised campaign sources</span></label>
+<label><input id="privacyDrills" type="checkbox"> Drill activity <span>Starts, progress and finishes without typed code</span></label>
+<label><input id="privacyReplay" type="checkbox"> Session replay <span>Interface activity with the editor and input values hidden</span></label>
+</fieldset>
+<button type="submit">Save choices</button>
+</form>
 <a href="/privacy.html">Privacy &amp; storage</a>
-<button type="button" id="acceptAnalytics">Allow analytics &amp; replay</button>
-<button type="button" id="dismissPrivacy">Decline</button>
+<button type="button" id="acceptAnalytics">Allow all</button>
+<button type="button" id="dismissPrivacy">Decline all</button>
 </aside>
 <script src="/privacy.js" defer></script></body></html>

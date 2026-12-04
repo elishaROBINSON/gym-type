@@ -1,3 +1,18 @@
+function privacyPolicy(request, env) {
+  if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+  const country = request.cf?.country;
+  const europeanCountries = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
+  const requiresOptIn = !/^[A-Z]{2}$/.test(country ?? '') ||
+    request.cf?.isEUCountry === '1' ||
+    europeanCountries.includes(country) || ['AE', 'XX', 'T1'].includes(country) ||
+    request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1';
+  // Add a country only after reviewing the notice and both analytics and replay for that jurisdiction.
+  const optOutCountries = (env.PRIVACY_OPT_OUT_COUNTRIES ?? '').split(',').map(value => value.trim());
+  return Response.json({ defaultEnabled: !requiresOptIn && optOutCountries.includes(country) }, {
+    headers: { 'Cache-Control': 'private, no-store' },
+  });
+}
+
 const practiceEvents = new Set([
   'practice_drill_opened', 'practice_typing_started', 'practice_typing_error',
   'practice_typing_recovered', 'practice_typing_progress', 'practice_drill_finished',
@@ -94,6 +109,7 @@ export default {
     if (new URL(request.url).pathname === '/api/analytics') {
       return captureAnalytics(request, env);
     }
+    if (new URL(request.url).pathname === '/api/privacy-policy') return privacyPolicy(request, env);
     if (new URL(request.url).pathname === '/api/replay-config') return replayConfig(request, env);
     return env.ASSETS.fetch(request);
   },
