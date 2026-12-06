@@ -1,14 +1,6 @@
-function privacyPolicy(request, env) {
+function privacyPolicy(request) {
   if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
-  const country = request.cf?.country;
-  const europeanCountries = 'AT BE BG HR CY CZ DK EE FI FR DE GR HU IE IT LV LT LU MT NL PL PT RO SK SI ES SE IS LI NO GB CH'.split(' ');
-  const requiresOptIn = !/^[A-Z]{2}$/.test(country ?? '') ||
-    request.cf?.isEUCountry === '1' ||
-    europeanCountries.includes(country) || ['AE', 'XX', 'T1'].includes(country) ||
-    request.headers.get('Sec-GPC') === '1' || request.headers.get('DNT') === '1';
-  // Add a country only after reviewing the notice and both analytics and replay for that jurisdiction.
-  const optOutCountries = (env.PRIVACY_OPT_OUT_COUNTRIES ?? '').split(',').map(value => value.trim());
-  return Response.json({ defaultEnabled: !requiresOptIn && optOutCountries.includes(country) }, {
+  return Response.json({ granularChoices: request.cf?.isEUCountry === '1' }, {
     headers: { 'Cache-Control': 'private, no-store' },
   });
 }
@@ -109,7 +101,7 @@ export default {
     if (new URL(request.url).pathname === '/api/analytics') {
       return captureAnalytics(request, env);
     }
-    if (new URL(request.url).pathname === '/api/privacy-policy') return privacyPolicy(request, env);
+    if (new URL(request.url).pathname === '/api/privacy-policy') return privacyPolicy(request);
     if (new URL(request.url).pathname === '/api/replay-config') return replayConfig(request, env);
     return env.ASSETS.fetch(request);
   },

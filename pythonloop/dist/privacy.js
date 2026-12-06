@@ -13,6 +13,7 @@ const key = 'gymtype-posthog-preferences-v2';
 const categories = Object.keys(fields);
 const choices = enabled => ({ audience: enabled, drills: enabled, replay: enabled });
 let preference;
+let granularChoices = false;
 let effective = choices(false);
 let replayModule;
 let replay;
@@ -63,9 +64,13 @@ function applyPreference(next) {
 }
 
 function showNotice(moveFocus = false) {
-  for (const category of categories) fields[category].checked = effective[category];
+  form.hidden = !granularChoices;
+  if (granularChoices) {
+    message.textContent = 'Choose what to share with PostHog. GymType works with all three options turned off.';
+    for (const category of categories) fields[category].checked = effective[category];
+  }
   notice.hidden = false;
-  if (moveFocus) fields.audience.focus();
+  if (moveFocus) (granularChoices ? fields.audience : accept).focus();
 }
 
 function save(next) {
@@ -76,11 +81,15 @@ function save(next) {
   settings.focus();
 }
 
-settings.addEventListener('click', () => showNotice(true));
+settings.addEventListener('click', async () => {
+  await privacyReady;
+  showNotice(true);
+});
 accept.addEventListener('click', () => save(choices(true)));
 decline.addEventListener('click', () => save(choices(false)));
 form.addEventListener('submit', event => {
   event.preventDefault();
+  if (!granularChoices) return;
   save(Object.fromEntries(categories.map(category => [category, fields[category].checked])));
 });
 window.addEventListener('storage', event => {
@@ -96,28 +105,15 @@ window.addEventListener('gymtype:practice-action', ({ detail }) => {
 });
 
 async function initializePrivacy() {
-  preference = readPreference();
-  if (preference) {
-    applyPreference(preference);
-    return;
-  }
-  const signal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-  if (!signal) {
-    const policy = await fetch('/api/privacy-policy', {
-      credentials: 'omit',
-      cache: 'no-store',
-      signal: AbortSignal.timeout(2500),
-    }).then(response => response.ok ? response.json() : null).catch(() => null);
-    if (preference) return;
-    if (policy?.defaultEnabled === true) {
-      message.textContent = 'GymType uses PostHog for audience counts, drill activity, and session replay. Use Decline all or choose which to turn off.';
-      notice.hidden = false;
-      applyPreference(choices(true));
-      showNotice();
-      return;
-    }
-  }
-  showNotice();
+  const policy = await fetch('/api/privacy-policy', {
+    credentials: 'omit',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(2500),
+  }).then(response => response.ok ? response.json() : null).catch(() => null);
+  granularChoices = policy?.granularChoices === true;
+  if (!preference) showNotice();
 }
 
-void initializePrivacy();
+preference = readPreference();
+if (preference) applyPreference(preference);
+const privacyReady = initializePrivacy();
