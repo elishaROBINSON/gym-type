@@ -7,6 +7,45 @@ const input = $('input');
 function persist(){try{localStorage.setItem('pythonloop-v1',JSON.stringify(progress));}catch{}}
 function filtered(){return problems.filter(p => ($('topic').value === 'All patterns' || p.topic === $('topic').value) && ($('level').value === 'All levels' || p.level === $('level').value));}
 function setFeedback(message, state=''){$('feedback').textContent=message;$('feedback').className=state;}
+const dailyWordGoal = 10_000;
+const dailyWordsKey = 'gymtype-daily-words-v1';
+const wordNumber = new Intl.NumberFormat('en-US');
+let dailyWords;
+let attemptWordEnds = [];
+let countedAttemptWords = 0;
+
+function syncDailyWords(increment = 0) {
+  const now = new Date();
+  const day = [now.getFullYear(), now.getMonth() + 1, now.getDate()].join('-');
+  if (dailyWords?.day !== day) dailyWords = { day, count: 0 };
+  try {
+    const saved = JSON.parse(localStorage.getItem(dailyWordsKey));
+    if (saved?.day === day && Number.isSafeInteger(saved.count) && saved.count >= 0) {
+      dailyWords.count = Math.max(dailyWords.count, saved.count);
+    }
+  } catch {}
+  if (increment > 0) {
+    dailyWords.count += increment;
+    try { localStorage.setItem(dailyWordsKey, JSON.stringify(dailyWords)); } catch {}
+  }
+  const label = wordNumber.format(dailyWords.count) + ' / ' + wordNumber.format(dailyWordGoal) + ' words today';
+  const counter = $('dailyWords');
+  if (counter.textContent !== label) counter.textContent = label;
+}
+
+function countAttemptWords(correctLength, creditWords) {
+  const before = countedAttemptWords;
+  while (countedAttemptWords < attemptWordEnds.length && attemptWordEnds[countedAttemptWords] <= correctLength) {
+    countedAttemptWords++;
+  }
+  if (creditWords && countedAttemptWords > before) syncDailyWords(countedAttemptWords - before);
+}
+
+syncDailyWords();
+setInterval(syncDailyWords, 1000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) syncDailyWords(); });
+window.addEventListener('storage', event => { if (event.key === dailyWordsKey) syncDailyWords(); });
+
 let lastCompletedDrillId;
 let attemptStarted = false;
 let attemptErrored = false;
@@ -27,6 +66,10 @@ function openProblem(problem, focus=true, reason='opened'){
   nextMilestone = 25;
   for(const id of ['topic','level','order'])$(id).dispatchEvent(new Event('ui:sync'));
   clearTimeout(timeout); current=problem; target=problem.code; previous=''; mistakes=0; busy=false; input.readOnly=false; input.value='';
+  attemptWordEnds = [...target.matchAll(/\S+/g)]
+    .filter(match => /[\p{L}\p{N}_]/u.test(match[0]))
+    .map(match => match.index + match[0].length);
+  countedAttemptWords = 0;
   $('title').textContent=problem.title; $('prompt').textContent=problem.prompt; $('problemTopic').textContent=problem.topic;
   $('difficulty').textContent=problem.level; $('difficulty').className='badge '+problem.level.toLowerCase();
   $('example').textContent=problem.example;
@@ -101,12 +144,13 @@ function updateStats(){
   $('timer').textContent=String(Math.floor(session.seconds/60)).padStart(2,'0')+':'+String(session.seconds%60).padStart(2,'0');
 }
 function updatePosition(){const list=filtered();const i=list.findIndex(p=>p.id===current.id);$('position').textContent=(i>=0?'problem '+(i+1)+' of '+list.length:current.topic)+' · Python 3';}
-function changed(count=true){
+function changed(count=true, creditWords=true){
   if(busy)return;
   const value=input.value;
   if(count){const m=TypingEngine.measure(previous,value,target);session.chars+=m.chars;session.errors+=m.errors;mistakes+=m.errors;}
   previous=value; if(value)session.started=true; paint();updateStats();
   const mismatch=TypingEngine.mismatch(value,target);
+  countAttemptWords(mismatch < 0 ? value.length : mismatch, creditWords);
   if (value && !attemptStarted) {
     attemptStarted = true;
     $('practiceHandoff').textContent = 'Match the highlighted solution.';
@@ -166,7 +210,8 @@ function next(reason = busy ? 'advance' : 'skip'){
 }
 input.addEventListener('input',event=>{
   if(!busy&&event.inputType==='insertText'&&!event.isComposing&&event.data?.length===1)window.dispatchEvent(new Event('pythonloop:typed'));
-  changed();
+  const pastedOrDropped = ['insertFromPaste', 'insertFromPasteAsQuotation', 'insertFromDrop'].includes(event.inputType);
+  changed(true, !pastedOrDropped);
 });
 input.addEventListener('keydown',event=>{
   if(event.key==='Escape'){event.preventDefault();openProblem(current, true, 'restart');return;}
